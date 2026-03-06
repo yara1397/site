@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سوشیال نت - شبکه اجتماعی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080c14;
+  --bg2: #0f1623;
+  --bg3: #161e2e;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+  --accent: #4f8ef7;
+  --accent2: #7c5cfc;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Vazirmatn', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; direction: rtl; }
+::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #2a3a5c; border-radius: 10px; }
+input, textarea, button { font-family: 'Vazirmatn', sans-serif; }
+.btn-primary { background: linear-gradient(135deg,var(--accent),var(--accent2)); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 600; font-size: 14px; transition: all .2s; }
+.btn-primary:hover { opacity: .85; transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.07); color: var(--muted2); border: 1px solid var(--border); padding: 10px 20px; border-radius: 12px; cursor: pointer; font-size: 14px; transition: all .2s; }
+.btn-secondary:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+.btn-danger { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+.input { width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-size: 14px; outline: none; transition: border .2s; font-family: 'Vazirmatn', sans-serif; }
+.input:focus { border-color: var(--accent); background: rgba(79,142,247,0.05); }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+.hidden { display: none !important; }
+.flex { display: flex; align-items: center; }
+.gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 900; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+.modal { background: var(--bg2); border: 1px solid var(--border); border-radius: 24px; padding: 32px; max-width: 520px; width: 90%; max-height: 85vh; overflow-y: auto; position: relative; }
+.avatar { border-radius: 50%; object-fit: cover; border: 2px solid var(--border); flex-shrink: 0; }
+.avatar-placeholder { border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; flex-shrink: 0; border: 2px solid var(--border); }
+.tag { background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.25); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: #93c5fd; }
+.sidebar-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 20px; background: none; border: none; cursor: pointer; color: var(--muted2); font-size: 14px; border-right: 3px solid transparent; transition: all .2s; font-family: 'Vazirmatn', sans-serif; text-align: right; }
+.sidebar-btn:hover, .sidebar-btn.active { background: rgba(79,142,247,0.1); color: #93c5fd; border-right-color: var(--accent); }
+.sidebar-btn .badge { margin-right: auto; background: var(--red); border-radius: 50%; width: 20px; height: 20px; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+.post-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 16px; overflow: hidden; transition: border-color .2s; }
+.post-card:hover { border-color: rgba(79,142,247,0.2); }
+.story-ring { padding: 3px; border-radius: 50%; background: linear-gradient(135deg,#f59e0b,#ef4444,#7c5cfc); }
+.panel-overlay { position: fixed; left: 0; top: 0; bottom: 0; width: 380px; background: var(--bg2); border-right: 1px solid var(--border); z-index: 300; overflow-y: auto; padding: 24px; transform: translateX(-100%); transition: transform .3s cubic-bezier(.4,0,.2,1); }
+.panel-overlay.open { transform: translateX(0); }
+@keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+.fadein { animation: fadeIn .3s ease; }
+@keyframes pulse { 0%,100%{ opacity:1; } 50%{ opacity:.5; } }
+.recording-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1s infinite; }
+.tab-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; cursor: pointer; font-weight: 600; font-size: 14px; transition: all .2s; font-family: 'Vazirmatn', sans-serif; }
+.tab-btn.active { background: var(--accent); color: #fff; }
+.tab-btn:not(.active) { background: rgba(255,255,255,0.06); color: var(--muted2); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ==================== LANDING ==================== -->
+<div id="page-landing">
+  <div style="min-height:100vh;background:radial-gradient(ellipse at top,#0f1e3a 0%,#080c14 60%);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="width:420px;background:rgba(255,255,255,0.03);backdrop-filter:blur(20px);border-radius:28px;padding:44px;border:1px solid rgba(255,255,255,0.08);box-shadow:0 30px 60px rgba(0,0,0,0.6);">
+      <div style="text-align:center;margin-bottom:36px;">
+        <div style="font-size:52px;margin-bottom:10px;">🌐</div>
+        <h1 style="font-size:30px;font-weight:900;background:linear-gradient(135deg,#4f8ef7,#7c5cfc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">سوشیال نت</h1>
+        <p style="color:var(--muted);margin-top:6px;font-size:14px;">شبکه اجتماعی فارسی</p>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:28px;">
+        <button class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">ورود</button>
+        <button class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">ثبت نام</button>
+      </div>
+      <div id="auth-error" class="hidden" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);border-radius:12px;padding:12px 16px;color:#fca5a5;margin-bottom:16px;font-size:13px;"></div>
+      <div id="form-login" style="display:flex;flex-direction:column;gap:14px;">
+        <input class="input" id="login-email" type="email" placeholder="ایمیل">
+        <div style="position:relative;">
+          <input class="input" id="login-pass" type="password" placeholder="رمز عبور" style="padding-left:44px;">
+          <button onclick="togglePass('login-pass','eye-login')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);" id="eye-login">👁</button>
+        </div>
+        <button class="btn-primary" style="padding:14px;" onclick="doLogin()">ورود به حساب</button>
+      </div>
+      <div id="form-register" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <input class="input" id="reg-username" placeholder="نام کاربری (حداقل ۳ کاراکتر)">
+        <input class="input" id="reg-email" type="email" placeholder="ایمیل">
+        <div style="position:relative;">
+          <input class="input" id="reg-pass" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)" style="padding-left:44px;">
+          <button onclick="togglePass('reg-pass','eye-reg')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);" id="eye-reg">👁</button>
+        </div>
+        <div style="position:relative;">
+          <input class="input" id="reg-confirm" type="password" placeholder="تکرار رمز عبور" style="padding-left:44px;">
+          <button onclick="togglePass('reg-confirm','eye-confirm')" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--muted);" id="eye-confirm">👁</button>
+        </div>
+        <button class="btn-primary" style="padding:14px;" onclick="doRegister()">ایجاد حساب کاربری</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MAIN APP ==================== -->
+<div id="page-app" class="hidden" style="display:flex;min-height:100vh;">
+  <!-- Sidebar -->
+  <div id="sidebar" style="width:230px;background:rgba(255,255,255,0.02);border-left:1px solid var(--border);padding:0;display:flex;flex-direction:column;position:fixed;height:100vh;right:0;z-index:200;">
+    <div style="padding:20px 16px;border-bottom:1px solid var(--border);">
+      <div class="flex gap-10" style="gap:10px;">
+        <div id="sidebar-avatar"></div>
+        <div>
+          <div id="sidebar-username" style="font-weight:700;font-size:14px;"></div>
+          <div style="font-size:11px;color:var(--green);">● آنلاین</div>
+        </div>
+      </div>
+    </div>
+    <nav style="flex:1;padding:10px 0;">
+      <button class="sidebar-btn active" id="nav-feed" onclick="showPage('feed')">🏠 <span>خبرها</span></button>
+      <button class="sidebar-btn" id="nav-explore" onclick="showPage('explore')">👥 <span>کاربران</span></button>
+      <button class="sidebar-btn" id="nav-profile" onclick="showPage('profile')">👤 <span>پروفایل من</span></button>
+      <button class="sidebar-btn" id="nav-blog" onclick="showPage('blog')">📝 <span>بلاگ من</span></button>
+    </nav>
+    <div style="padding:8px 0;border-top:1px solid var(--border);">
+      <button class="sidebar-btn" id="nav-notifs" onclick="openPanel('notifications')">🔔 <span>اعلان‌ها</span> <span class="badge hidden" id="notif-badge">0</span></button>
+      <button class="sidebar-btn" id="nav-messages" onclick="openPanel('messages')">💬 <span>پیام‌ها</span></button>
+      <button class="sidebar-btn" id="nav-saved" onclick="openPanel('saved')">🔖 <span>ذخیره شده</span></button>
+      <button class="sidebar-btn" id="nav-settings" onclick="openPanel('settings')">⚙️ <span>تنظیمات</span></button>
+      <button class="sidebar-btn" onclick="doLogout()" style="color:var(--red);">🚪 <span>خروج</span></button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div style="margin-right:230px;flex:1;overflow-y:auto;min-height:100vh;">
+    <!-- Stories Bar -->
+    <div id="stories-bar" style="padding:16px 24px;border-bottom:1px solid var(--border);display:flex;gap:14px;overflow-x:auto;background:rgba(255,255,255,0.01);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);"></div>
+
+    <!-- Pages -->
+    <div style="padding:24px 28px 100px;">
+      <div id="page-feed" class="fadein"></div>
+      <div id="page-explore" class="hidden fadein"></div>
+      <div id="page-profile" class="hidden fadein"></div>
+      <div id="page-blog" class="hidden fadein"></div>
+    </div>
+  </div>
+
+  <!-- FAB Buttons -->
+  <div style="position:fixed;bottom:28px;left:28px;display:flex;flex-direction:column;gap:12px;z-index:400;">
+    <button onclick="openModal('post')" style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;cursor:pointer;color:#fff;font-size:22px;box-shadow:0 8px 24px rgba(79,142,247,0.35);transition:all .2s;" title="پست جدید">+</button>
+    <button onclick="openModal('session')" style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--green),#16a34a);border:none;cursor:pointer;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(34,197,94,0.3);transition:all .2s;" title="جلسه جدید">📹</button>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div id="page-admin" class="hidden" style="min-height:100vh;">
+  <div style="background:rgba(255,255,255,0.02);border-bottom:1px solid var(--border);padding:16px 28px;display:flex;justify-content:space-between;align-items:center;">
+    <h1 style="font-size:20px;color:#93c5fd;">🛡 پنل مدیریت</h1>
+    <button class="btn-danger" onclick="doLogout()">خروج</button>
+  </div>
+  <div style="padding:28px;">
+    <div style="display:flex;gap:10px;margin-bottom:28px;" id="admin-tabs">
+      <button class="tab-btn active" onclick="adminTab('users')" id="atab-users">👥 کاربران</button>
+      <button class="tab-btn" onclick="adminTab('posts')" id="atab-posts">📸 پست‌ها</button>
+      <button class="tab-btn" onclick="adminTab('sessions')" id="atab-sessions">🎙 جلسات</button>
+    </div>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- ==================== PANELS ==================== -->
+<div id="panel-overlay" class="hidden" style="position:fixed;inset:0;z-index:250;background:rgba(0,0,0,0.3);" onclick="closePanel()"></div>
+<div id="panel-notifications" class="panel-overlay"><div id="panel-notifs-content"></div></div>
+<div id="panel-messages" class="panel-overlay"><div id="panel-msgs-content"></div></div>
+<div id="panel-saved" class="panel-overlay"><div id="panel-saved-content"></div></div>
+<div id="panel-settings" class="panel-overlay"><div id="panel-settings-content"></div></div>
+
+<!-- ==================== MODALS ==================== -->
+<div id="modal-overlay" class="overlay hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal fadein" id="modal-content"></div>
+</div>
+
+<script>
+// ===== DB =====
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+  del: k => localStorage.removeItem(k),
+  users: () => DB.get('sn_users') || [],
+  setUsers: u => DB.set('sn_users', u),
+  posts: () => DB.get('sn_posts') || [],
+  setPosts: p => DB.set('sn_posts', p),
+  stories: () => (DB.get('sn_stories') || []).filter(s => Date.now()-s.createdAt < 86400000),
+  setStories: s => DB.set('sn_stories', s),
+  messages: () => DB.get('sn_msgs') || [],
+  setMessages: m => DB.set('sn_msgs', m),
+  notifs: () => DB.get('sn_notifs') || [],
+  setNotifs: n => DB.set('sn_notifs', n),
+  friends: () => DB.get('sn_friends') || [],
+  setFriends: f => DB.set('sn_friends', f),
+  sessions: () => DB.get('sn_sessions') || [],
+  setSessions: s => DB.set('sn_sessions', s),
+  current: () => DB.get('sn_current'),
+  setCurrent: u => DB.set('sn_current', u),
+  clearCurrent: () => DB.del('sn_current'),
+  blog: id => DB.get('blog_'+id) || [],
+  setBlog: (id, p) => DB.set('blog_'+id, p),
+};
+
+// Init admin
+(function(){
+  const users = DB.users();
+  if (!users.find(u=>u.username==='admin')) {
+    DB.setUsers([...users, {id:'admin',username:'admin',email:'admin@admin.com',password:'admin123',role:'admin',avatar:null,bio:'',neighborhood:'',address:'',carPlate:'',phone:'',createdAt:Date.now(),followers:[],following:[],savedPosts:[]}]);
+  }
+})();
+
+let CU = DB.current(); // Current User
+
+function addNotif(toId, text, type='info') {
+  DB.setNotifs([...DB.notifs(), {id:Date.now()+Math.random(), toUserId:toId, text, type, read:false, createdAt:Date.now()}]);
+}
+
+// ===== AVATAR HELPER =====
+const COLORS = ['#4f8ef7','#7c5cfc','#ec4899','#f59e0b','#22c55e','#ef4444','#06b6d4'];
+function avatarHTML(user, size=40) {
+  if (!user) return `<div class="avatar-placeholder" style="width:${size}px;height:${size}px;font-size:${size*.4}px;background:#374151;">?</div>`;
+  if (user.avatar) return `<img src="${user.avatar}" class="avatar" style="width:${size}px;height:${size}px;">`;
+  const c = COLORS[(user.username?.charCodeAt(0)||0)%COLORS.length];
+  return `<div class="avatar-placeholder" style="width:${size}px;height:${size}px;font-size:${size*.38}px;background:${c};">${(user.username||'?')[0].toUpperCase()}</div>`;
+}
+
+function timeAgo(ts) {
+  const d = Date.now()-ts, m=60000, h=3600000, day=86400000;
+  if (d<m) return 'همین الان'; if (d<h) return Math.floor(d/m)+' دقیقه پیش';
+  if (d<day) return Math.floor(d/h)+' ساعت پیش';
+  return new Date(ts).toLocaleDateString('fa-IR');
+}
+
+// ===== AUTH =====
+function switchAuthTab(tab) {
+  document.getElementById('form-login').classList.toggle('hidden', tab!=='login');
+  document.getElementById('form-register').classList.toggle('hidden', tab!=='register');
+  document.getElementById('tab-login').classList.toggle('active', tab==='login');
+  document.getElementById('tab-register').classList.toggle('active', tab==='register');
+  document.getElementById('auth-error').classList.add('hidden');
+}
+
+function togglePass(inputId, btnId) {
+  const inp = document.getElementById(inputId);
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  document.getElementById(btnId).textContent = inp.type==='password' ? '👁' : '🙈';
+}
+
+function showAuthError(msg) {
+  const el = document.getElementById('auth-error');
+  el.textContent = msg; el.classList.remove('hidden');
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  if (!email || !pass) { showAuthError('لطفاً همه فیلدها را پر کنید'); return; }
+  const user = DB.users().find(u=>u.email===email && u.password===pass);
+  if (!user) { showAuthError('ایمیل یا رمز عبور اشتباه است'); return; }
+  CU = user; DB.setCurrent(user);
+  if (user.role==='admin') initAdmin(); else initApp();
+}
+
+function doRegister() {
+  const username = document.getElementById('reg-username').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  if (!username||!email||!pass||!confirm) { showAuthError('لطفاً همه فیلدها را پر کنید'); return; }
+  if (username.length<3) { showAuthError('نام کاربری باید حداقل ۳ کاراکتر باشد'); return; }
+  if (pass.length<6) { showAuthError('رمز عبور باید حداقل ۶ کاراکتر باشد'); return; }
+  if (pass!==confirm) { showAuthError('رمزهای عبور مطابقت ندارند'); return; }
+  const users = DB.users();
+  if (users.find(u=>u.email===email)) { showAuthError('این ایمیل قبلاً ثبت شده است'); return; }
+  if (users.find(u=>u.username===username)) { showAuthError('این نام کاربری قبلاً استفاده شده'); return; }
+  const newUser = {id:'u_'+Date.now(),username,email,password:pass,role:'user',avatar:null,bio:'',neighborhood:'',address:'',carPlate:'',phone:'',createdAt:Date.now(),followers:[],following:[],savedPosts:[]};
+  DB.setUsers([...users, newUser]);
+  CU = newUser; DB.setCurrent(newUser);
+  initApp();
+}
+
+function doLogout() {
+  CU = null; DB.clearCurrent();
+  document.getElementById('page-admin').classList.add('hidden');
+  document.getElementById('page-app').classList.add('hidden');
+  document.getElementById('page-landing').classList.remove('hidden');
+}
+
+// ===== APP INIT =====
+function initApp() {
+  document.getElementById('page-landing').classList.add('hidden');
+  document.getElementById('page-app').classList.remove('hidden');
+  document.getElementById('page-app').style.display='flex';
+  refreshCU();
+  renderSidebar();
+  renderStories();
+  showPage('feed');
+  updateNotifBadge();
+}
+
+function refreshCU() {
+  CU = DB.users().find(u=>u.id===CU.id) || CU;
+  DB.setCurrent(CU);
+}
+
+function renderSidebar() {
+  document.getElementById('sidebar-avatar').innerHTML = avatarHTML(CU, 38);
+  document.getElementById('sidebar-username').textContent = '@'+CU.username;
+}
+
+function updateNotifBadge() {
+  const count = DB.notifs().filter(n=>n.toUserId===CU.id && !n.read).length;
+  const badge = document.getElementById('notif-badge');
+  badge.textContent = count;
+  badge.classList.toggle('hidden', count===0);
+}
+
+function showPage(name) {
+  ['feed','explore','profile','blog'].forEach(p => {
+    document.getElementById('page-'+p).classList.toggle('hidden', p!==name);
+    const btn = document.getElementById('nav-'+p);
+    if (btn) btn.classList.toggle('active', p===name);
+  });
+  if (name==='feed') renderFeed();
+  else if (name==='explore') renderExplore();
+  else if (name==='profile') renderProfile(CU.id);
+  else if (name==='blog') renderBlog(CU.id);
+}
+
+// ===== STORIES =====
+function renderStories() {
+  const bar = document.getElementById('stories-bar');
+  const stories = DB.stories();
+  const byUser = {};
+  stories.forEach(s => { if (!byUser[s.userId]) byUser[s.userId] = s; });
+  let html = `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;" onclick="openAddStory()">
+    <div style="width:58px;height:58px;border-radius:50%;border:2px dashed var(--accent);display:flex;align-items:center;justify-content:center;background:rgba(79,142,247,0.08);font-size:22px;">+</div>
+    <span style="font-size:11px;color:var(--muted);">استوری</span>
+  </div>`;
+  Object.values(byUser).forEach(s => {
+    const u = DB.users().find(u=>u.id===s.userId)||{username:s.username};
+    html += `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0;" onclick="viewStory('${s.id}')">
+      <div class="story-ring"><div style="padding:2px;border-radius:50%;background:var(--bg2);">${avatarHTML(u,52)}</div></div>
+      <span style="font-size:11px;color:var(--muted2);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@${u.username}</span>
+    </div>`;
+  });
+  bar.innerHTML = html;
+}
+
+function openAddStory() {
+  document.getElementById('modal-content').innerHTML = `
+    <h3 style="margin-bottom:20px;color:#93c5fd;">📸 استوری جدید</h3>
+    <textarea class="input" id="story-text" rows="3" placeholder="متن استوری..." style="resize:none;margin-bottom:12px;"></textarea>
+    <div id="story-preview"></div>
+    <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <button class="btn-secondary" onclick="document.getElementById('story-file').click()">📷 از گالری</button>
+      <input type="file" id="story-file" accept="image/*" style="display:none;" onchange="previewStoryImg(this)">
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-primary" onclick="submitStory()">ارسال استوری</button>
+      <button class="btn-secondary" onclick="closeModal()">لغو</button>
+    </div>`;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+let storyImageData = null;
+function previewStoryImg(inp) {
+  const file = inp.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = e => { storyImageData = e.target.result; document.getElementById('story-preview').innerHTML = `<img src="${e.target.result}" style="width:100%;border-radius:12px;margin-bottom:12px;max-height:250px;object-fit:cover;">`; }; r.readAsDataURL(file);
+}
+
+function submitStory() {
+  const text = document.getElementById('story-text').value.trim();
+  if (!text && !storyImageData) return;
+  const stories = DB.get('sn_stories') || [];
+  DB.set('sn_stories', [...stories, {id:'s_'+Date.now(),userId:CU.id,username:CU.username,text,image:storyImageData,createdAt:Date.now()}]);
+  storyImageData = null; closeModal(); renderStories();
+}
+
+function viewStory(sid) {
+  const s = DB.stories().find(x=>x.id===sid); if (!s) return;
+  const u = DB.users().find(u=>u.id===s.userId)||{username:s.username};
+  document.getElementById('modal-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      ${avatarHTML(u,40)}
+      <div><div style="font-weight:700;">@${u.username}</div><div style="font-size:11px;color:var(--muted);">${timeAgo(s.createdAt)}</div></div>
+      <button onclick="closeModal()" style="margin-right:auto;background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+    </div>
+    ${s.image?`<img src="${s.image}" style="width:100%;border-radius:16px;margin-bottom:12px;max-height:400px;object-fit:cover;">`:''}
+    ${s.text?`<p style="font-size:16px;line-height:1.8;color:var(--text);">${s.text}</p>`:''}`;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+// ===== FEED =====
+function renderFeed() {
+  const posts = DB.posts().sort((a,b)=>b.createdAt-a.createdAt);
+  const users = DB.users();
+  const el = document.getElementById('page-feed');
+  if (posts.length===0) { el.innerHTML=`<div style="max-width:620px;margin:40px auto;text-align:center;color:var(--muted);padding:80px 0;"><div style="font-size:48px;margin-bottom:16px;">📭</div><p>هنوز پستی وجود ندارد. اولین پست را اضافه کنید!</p></div>`; return; }
+  let html = `<div style="max-width:620px;margin:0 auto;">`;
+  posts.forEach(p => {
+    const u = users.find(x=>x.id===p.userId)||{username:p.username||'ناشناس'};
+    const liked = (p.likes||[]).includes(CU.id);
+    const saved = (CU.savedPosts||[]).includes(p.id);
+    const isOwner = p.userId===CU.id;
+    html += `<div class="post-card fadein">
+      <div style="padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="openUserModal('${u.id}')">
+        ${avatarHTML(u,40)}
+        <div><div style="font-weight:700;font-size:14px;">@${u.username}</div><div style="font-size:11px;color:var(--muted);">${timeAgo(p.createdAt)}</div></div>
+        ${isOwner?`<button onclick="event.stopPropagation();deletePost('${p.id}')" style="margin-right:auto;background:none;border:none;cursor:pointer;color:var(--red);font-size:16px;" title="حذف">🗑</button>`:''}
+      </div>
+      ${p.text?`<div style="padding:0 16px 14px;font-size:15px;line-height:1.8;color:#cbd5e1;">${p.text}</div>`:''}
+      ${p.media?(p.media.startsWith('data:video')?`<video src="${p.media}" controls style="width:100%;max-height:420px;"></video>`:`<img src="${p.media}" style="width:100%;max-height:420px;object-fit:cover;">`):'' }
+      <div style="padding:10px 16px;display:flex;gap:16px;border-top:1px solid var(--border);">
+        <button onclick="toggleLike('${p.id}')" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:${liked?'var(--red)':'var(--muted2)'};font-size:13px;font-family:'Vazirmatn',sans-serif;">
+          ${liked?'❤️':'🤍'} ${(p.likes||[]).length}
+        </button>
+        <button onclick="toggleSave('${p.id}')" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:${saved?'var(--yellow)':'var(--muted2)'};font-size:13px;font-family:'Vazirmatn',sans-serif;">
+          ${saved?'🔖':'🔖'} ${saved?'ذخیره شد':'ذخیره'}
+        </button>
+      </div>
+    </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function toggleLike(pid) {
+  const posts = DB.posts();
+  DB.setPosts(posts.map(p => {
+    if (p.id!==pid) return p;
+    const liked = (p.likes||[]).includes(CU.id);
+    return {...p, likes: liked?(p.likes||[]).filter(id=>id!==CU.id):[...(p.likes||[]),CU.id]};
+  }));
+  renderFeed();
+}
+
+function toggleSave(pid) {
+  refreshCU();
+  const saved = (CU.savedPosts||[]).includes(pid);
+  const allUsers = DB.users();
+  DB.setUsers(allUsers.map(u => u.id!==CU.id?u:{...u,savedPosts:saved?(u.savedPosts||[]).filter(id=>id!==pid):[...(u.savedPosts||[]),pid]}));
+  refreshCU(); renderFeed();
+}
+
+function deletePost(pid) {
+  if (!confirm('آیا مطمئنید؟')) return;
+  DB.setPosts(DB.posts().filter(p=>p.id!==pid)); renderFeed();
+}
+
+// ===== EXPLORE =====
+function renderExplore() {
+  const el = document.getElementById('page-explore');
+  el.innerHTML = `<div style="max-width:760px;margin:0 auto;">
+    <h2 style="color:#93c5fd;margin-bottom:16px;font-size:18px;">👥 کاربران</h2>
+    <input class="input" placeholder="🔍 جستجوی نام کاربری..." oninput="filterExplore(this.value)" style="margin-bottom:20px;">
+    <div id="explore-grid" class="grid-2"></div>
+  </div>`;
+  filterExplore('');
+}
+
+function filterExplore(q) {
+  const users = DB.users().filter(u=>u.role!=='admin'&&u.id!==CU.id&&u.username.toLowerCase().includes(q.toLowerCase()));
+  let html = '';
+  users.forEach(u => {
+    const isFollowing = (CU.following||[]).includes(u.id);
+    const fr = DB.friends().find(f=>(f.from===CU.id&&f.to===u.id)||(f.from===u.id&&f.to===CU.id));
+    const areFriends = fr?.status==='accepted';
+    let friendBtn = '';
+    if (!areFriends) {
+      if (!fr) friendBtn = `<button class="btn-secondary" style="flex:1;font-size:12px;padding:7px;" onclick="sendFriendReq('${u.id}','${u.username}')">🤝 درخواست</button>`;
+      else if (fr.from===CU.id) friendBtn = `<button class="btn-secondary" style="flex:1;font-size:12px;padding:7px;color:var(--green);" disabled>⏳ ارسال شد</button>`;
+      else friendBtn = `<button class="btn-secondary" style="flex:1;font-size:12px;padding:7px;color:var(--yellow);" onclick="openPendingFriend('${fr.id}','${u.username}')">📬 پاسخ</button>`;
+    } else {
+      friendBtn = `<button class="btn-secondary" style="flex:1;font-size:12px;padding:7px;color:var(--green);" disabled>✓ دوست</button>`;
+    }
+    html += `<div class="card" style="padding:16px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer;" onclick="openUserModal('${u.id}')">
+        ${avatarHTML(u,44)}
+        <div>
+          <div style="font-weight:700;font-size:14px;">@${u.username}</div>
+          <div style="font-size:12px;color:var(--muted);">${(u.followers||[]).length} دنبال‌کننده</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-secondary" style="flex:1;font-size:12px;padding:7px;${isFollowing?'':'color:var(--accent);border-color:rgba(79,142,247,0.4);background:rgba(79,142,247,0.08);'}" onclick="toggleFollow('${u.id}')">
+          ${isFollowing?'✓ دنبال می‌کنی':'+ دنبال کردن'}
+        </button>
+        ${friendBtn}
+      </div>
+    </div>`;
+  });
+  const grid = document.getElementById('explore-grid');
+  if (grid) grid.innerHTML = html || `<div style="color:var(--muted);padding:40px;text-align:center;grid-column:1/-1;">کاربری یافت نشد</div>`;
+}
+
+function toggleFollow(uid) {
+  refreshCU();
+  const isFollowing = (CU.following||[]).includes(uid);
+  const allUsers = DB.users();
+  DB.setUsers(allUsers.map(u => {
+    if (u.id===CU.id) return {...u,following:isFollowing?(u.following||[]).filter(id=>id!==uid):[...(u.following||[]),uid]};
+    if (u.id===uid) return {...u,followers:isFollowing?(u.followers||[]).filter(id=>id!==CU.id):[...(u.followers||[]),CU.id]};
+    return u;
+  }));
+  if (!isFollowing) addNotif(uid,`@${CU.username} شما را دنبال کرد`,'follow');
+  refreshCU(); filterExplore(document.querySelector('#page-explore input')?.value||'');
+}
+
+function sendFriendReq(uid, uname) {
+  const fr = DB.friends();
+  if (fr.find(f=>(f.from===CU.id&&f.to===uid)||(f.from===uid&&f.to===CU.id))) return;
+  DB.setFriends([...fr,{id:'f_'+Date.now(),from:CU.id,to:uid,status:'pending',createdAt:Date.now()}]);
+  addNotif(uid,`@${CU.username} درخواست دوستی فرستاد`,'friend');
+  filterExplore(document.querySelector('#page-explore input')?.value||'');
+}
+
+function openPendingFriend(fid, uname) {
+  document.getElementById('modal-content').innerHTML = `
+    <h3 style="margin-bottom:16px;">درخواست دوستی از @${uname}</h3>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-primary" onclick="respondFriend('${fid}',true)">✓ قبول</button>
+      <button class="btn-danger" onclick="respondFriend('${fid}',false)">✗ رد</button>
+      <button class="btn-secondary" onclick="closeModal()">لغو</button>
+    </div>`;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+function respondFriend(fid, accept) {
+  const friends = DB.friends();
+  const req = friends.find(f=>f.id===fid);
+  DB.setFriends(friends.map(f=>f.id===fid?{...f,status:accept?'accepted':'rejected'}:f));
+  if (accept && req) addNotif(req.from,`@${CU.username} درخواست دوستی را پذیرفت`,'friend');
+  closeModal(); renderExplore(); updateNotifBadge();
+}
+
+// ===== PROFILE =====
+function renderProfile(userId, container='page-profile') {
+  const u = DB.users().find(x=>x.id===userId)||CU;
+  const posts = DB.posts().filter(p=>p.userId===u.id);
+  const sessions = DB.sessions().filter(s=>s.userId===u.id);
+  const isOwner = u.id===CU.id;
+  let html = `<div style="max-width:720px;margin:0 auto;">
+    <div class="card" style="padding:28px;margin-bottom:24px;">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;">
+        <div style="position:relative;">
+          ${avatarHTML(u,80)}
+          ${isOwner?`<button onclick="openPanel('settings')" style="position:absolute;bottom:0;left:0;width:26px;height:26px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;">📷</button>`:''}
+        </div>
+        <div style="flex:1;">
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:4px;">@${u.username}</h2>
+          <div style="color:var(--muted);font-size:13px;margin-bottom:8px;">${u.email}</div>
+          ${u.bio?`<p style="color:#cbd5e1;font-size:14px;line-height:1.7;margin-bottom:10px;">${u.bio}</p>`:''}
+          <div style="display:flex;gap:20px;font-size:13px;color:var(--muted2);">
+            <span><b style="color:var(--text);font-size:16px;">${(u.following||[]).length}</b> دنبال‌شده</span>
+            <span><b style="color:var(--text);font-size:16px;">${(u.followers||[]).length}</b> دنبال‌کننده</span>
+            <span><b style="color:var(--text);font-size:16px;">${posts.length}</b> پست</span>
+          </div>
+        </div>
+      </div>
+      ${(u.neighborhood||u.phone||u.carPlate)?`<div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        ${u.neighborhood?`<span class="tag">📍 ${u.neighborhood}</span>`:''}
+        ${u.phone?`<span class="tag">📱 ${u.phone}</span>`:''}
+        ${u.carPlate?`<span class="tag">🚗 ${u.carPlate}</span>`:''}
+      </div>`:''}
+    </div>`;
+
+  // Sessions
+  if (sessions.length>0) {
+    html += `<div style="margin-bottom:24px;"><h3 style="color:var(--green);margin-bottom:12px;font-size:16px;">🎙 جلسات ضبط شده</h3>`;
+    sessions.forEach(s => {
+      html += `<div style="background:rgba(34,197,94,0.07);border:1px solid rgba(34,197,94,0.18);border-radius:12px;padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div><div style="font-weight:700;">${s.title}</div><div style="font-size:12px;color:var(--muted);">${s.participants?.join(', ')} · ${timeAgo(s.createdAt)}</div></div>
+        ${s.recording?`<audio controls src="${s.recording}" style="height:36px;"></audio>`:'<span style="color:var(--muted);font-size:12px;">بدون ضبط</span>'}
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // Posts grid
+  html += `<h3 style="color:#93c5fd;margin-bottom:12px;font-size:16px;">📸 پست‌ها</h3>`;
+  html += `<div class="grid-3">`;
+  if (posts.length===0) html += `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;">پستی وجود ندارد</div>`;
+  posts.forEach(p => {
+    html += `<div style="aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+      ${p.media?`<img src="${p.media}" style="width:100%;height:100%;object-fit:cover;">`:`<div style="padding:10px;font-size:12px;color:var(--muted);text-align:center;">${(p.text||'').slice(0,60)}</div>`}
+    </div>`;
+  });
+  html += `</div></div>`;
+  document.getElementById(container).innerHTML = html;
+}
+
+// ===== BLOG =====
+function renderBlog(userId, container='page-blog') {
+  const u = DB.users().find(x=>x.id===userId)||CU;
+  const isOwner = u.id===CU.id;
+  const posts = DB.blog(userId);
+  let html = `<div style="max-width:720px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <h2 style="color:#93c5fd;font-size:20px;">📝 بلاگ @${u.username}</h2>
+      ${isOwner?`<button class="btn-primary" onclick="openNewBlogPost()">+ نوشتار جدید</button>`:''}
+    </div>
+    <div id="blog-write-area" class="hidden" style="margin-bottom:20px;" >
+      <div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px;">
+        <input class="input" id="blog-title" placeholder="عنوان نوشتار...">
+        <textarea class="input" id="blog-content" rows="6" style="resize:vertical;line-height:1.8;" placeholder="محتوای نوشتار..."></textarea>
+        <div style="display:flex;gap:8px;"><button class="btn-primary" onclick="submitBlogPost('${userId}')">انتشار</button><button class="btn-secondary" onclick="closeBlogWrite()">لغو</button></div>
+      </div>
+    </div>`;
+  if (posts.length===0) html += `<div style="text-align:center;color:var(--muted);padding:80px 0;"><div style="font-size:48px;margin-bottom:16px;">📭</div><p>هنوز نوشتاری منتشر نشده</p></div>`;
+  posts.forEach(bp => {
+    html += `<div class="card" style="padding:22px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <h3 style="font-size:17px;color:var(--text);font-weight:700;">${bp.title}</h3>
+        ${isOwner?`<button onclick="deleteBlogPost('${userId}','${bp.id}')" style="background:none;border:none;cursor:pointer;color:var(--red);font-size:16px;">🗑</button>`:''}
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">${timeAgo(bp.createdAt)}</div>
+      <p style="font-size:14px;line-height:1.9;color:#cbd5e1;white-space:pre-wrap;">${bp.content}</p>
+    </div>`;
+  });
+  html += `</div>`;
+  document.getElementById(container).innerHTML = html;
+}
+
+function openNewBlogPost() { document.getElementById('blog-write-area').classList.remove('hidden'); }
+function closeBlogWrite() { document.getElementById('blog-write-area').classList.add('hidden'); }
+
+function submitBlogPost(uid) {
+  const title = document.getElementById('blog-title').value.trim();
+  const content = document.getElementById('blog-content').value.trim();
+  if (!title||!content) return;
+  const posts = DB.blog(uid);
+  DB.setBlog(uid, [{id:'bp_'+Date.now(),title,content,createdAt:Date.now()},...posts]);
+  renderBlog(uid);
+}
+
+function deleteBlogPost(uid, bid) {
+  if (!confirm('آیا مطمئنید؟')) return;
+  DB.setBlog(uid, DB.blog(uid).filter(p=>p.id!==bid));
+  renderBlog(uid);
+}
+
+// ===== NEW POST MODAL =====
+let postMediaData = null;
+function openModal(type) {
+  if (type==='post') {
+    postMediaData = null;
+    document.getElementById('modal-content').innerHTML = `
+      <h3 style="margin-bottom:20px;color:#93c5fd;">📤 پست جدید</h3>
+      <textarea class="input" id="post-text" rows="4" style="resize:none;margin-bottom:12px;" placeholder="چه چیزی می‌خواهید به اشتراک بگذارید؟"></textarea>
+      <div id="post-media-preview" style="margin-bottom:12px;"></div>
+      <video id="post-camera-preview" autoplay muted style="width:0;height:0;border-radius:12px;margin-bottom:12px;transition:all .3s;"></video>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="document.getElementById('post-file').click()">📸 از گالری</button>
+        <button class="btn-secondary" id="btn-record-vid" onclick="startVideoRecord()">🎥 ضبط ویدیو</button>
+        <button class="btn-secondary hidden" id="btn-stop-vid" onclick="stopVideoRecord()" style="color:var(--red);">⏹ متوقف</button>
+        <input type="file" id="post-file" accept="image/*,video/*" style="display:none;" onchange="previewPostMedia(this)">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" onclick="submitPost()">اشتراک‌گذاری 🚀</button>
+        <button class="btn-secondary" onclick="closeModal()">لغو</button>
+      </div>`;
+    document.getElementById('modal-overlay').classList.remove('hidden');
+  } else if (type==='session') {
+    openSessionModal();
+  }
+}
+
+function previewPostMedia(inp) {
+  const file = inp.files[0]; if (!file) return;
+  const r = new FileReader(); r.onload = e => {
+    postMediaData = e.target.result;
+    const prev = document.getElementById('post-media-preview');
+    prev.innerHTML = file.type.startsWith('video')?`<video src="${e.target.result}" controls style="width:100%;border-radius:12px;max-height:300px;"></video>`:`<img src="${e.target.result}" style="width:100%;border-radius:12px;max-height:300px;object-fit:cover;">`;
+  }; r.readAsDataURL(file);
+}
+
+let videoStream=null, videoRecorder=null, videoChunks=[];
+async function startVideoRecord() {
+  try {
+    videoStream = await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    const vid = document.getElementById('post-camera-preview');
+    vid.srcObject = videoStream; vid.style.width='100%'; vid.style.height='auto';
+    videoChunks = [];
+    videoRecorder = new MediaRecorder(videoStream);
+    videoRecorder.ondataavailable = e => videoChunks.push(e.data);
+    videoRecorder.onstop = () => {
+      const blob = new Blob(videoChunks,{type:'video/webm'});
+      const r = new FileReader(); r.onload = e => { postMediaData = e.target.result; document.getElementById('post-media-preview').innerHTML=`<video src="${e.target.result}" controls style="width:100%;border-radius:12px;max-height:250px;"></video>`; }; r.readAsDataURL(blob);
+      const vid2 = document.getElementById('post-camera-preview'); if(vid2){vid2.style.width='0';vid2.style.height='0';}
+    };
+    videoRecorder.start();
+    document.getElementById('btn-record-vid').classList.add('hidden');
+    document.getElementById('btn-stop-vid').classList.remove('hidden');
+  } catch { alert('دسترسی به دوربین داده نشد'); }
+}
+
+function stopVideoRecord() {
+  videoRecorder?.stop(); videoStream?.getTracks().forEach(t=>t.stop());
+  document.getElementById('btn-record-vid').classList.remove('hidden');
+  document.getElementById('btn-stop-vid').classList.add('hidden');
+}
+
+function submitPost() {
+  const text = document.getElementById('post-text').value.trim();
+  if (!text && !postMediaData) return;
+  DB.setPosts([...DB.posts(),{id:'p_'+Date.now(),userId:CU.id,username:CU.username,text,media:postMediaData,likes:[],createdAt:Date.now()}]);
+  postMediaData = null; closeModal(); renderFeed();
+}
+
+// ===== SESSION MODAL =====
+let sessionStep=1, sessionPerms={mic:false,camera:false,record:false};
+let audioRecorder=null, audioStream=null, audioChunks=[], sessionAudioData=null;
+
+function openSessionModal() {
+  sessionStep=1; sessionPerms={mic:false,camera:false,record:false}; sessionAudioData=null;
+  renderSessionModal();
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+
+function renderSessionModal() {
+  if (sessionStep===1) {
+    document.getElementById('modal-content').innerHTML = `
+      <h3 style="margin-bottom:20px;color:var(--green);">🎙 جلسه جدید</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+        <input class="input" id="session-title" placeholder="نام جلسه...">
+        <input class="input" id="session-parts" placeholder="نام کاربری شرکت‌کنندگان (با کاما جدا کنید)...">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" onclick="sessionNext()">ادامه ◀</button>
+        <button class="btn-secondary" onclick="closeModal()">لغو</button>
+      </div>`;
+  } else {
+    document.getElementById('modal-content').innerHTML = `
+      <h3 style="margin-bottom:20px;color:var(--green);">🎙 مجوزهای جلسه</h3>
+      <p style="color:var(--muted2);font-size:13px;margin-bottom:16px;">برای هر ابزار اجازه دهید تا بتوانید از آن استفاده کنید:</p>
+      ${['mic','camera','record'].map(k=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);">
+          <span style="font-size:14px;">${k==='mic'?'🎤 میکروفون':k==='camera'?'📷 دوربین':'🔴 ضبط صدا'}</span>
+          <button id="perm-btn-${k}" onclick="requestPerm('${k}')" style="padding:7px 16px;border-radius:8px;border:none;cursor:pointer;background:${sessionPerms[k]?'rgba(34,197,94,0.2)':'rgba(255,255,255,0.1)'};color:${sessionPerms[k]?'var(--green)':'var(--muted2)'};">
+            ${sessionPerms[k]?'✓ داده شد':'اجازه دادن'}
+          </button>
+        </div>`).join('')}
+      ${sessionPerms.record?`
+        <div style="margin-top:16px;display:flex;align-items:center;gap:10px;">
+          <button id="btn-start-audio" class="btn-primary" onclick="startAudioRecord()" style="font-size:13px;padding:9px 16px;">▶ شروع ضبط</button>
+          <button id="btn-stop-audio" class="btn-secondary hidden" onclick="stopAudioRecord()" style="color:var(--red);border-color:var(--red);font-size:13px;padding:9px 16px;">⏹ پایان ضبط</button>
+          <span id="rec-status" class="hidden" style="display:flex;align-items:center;gap:6px;color:var(--red);font-size:13px;"><span class="recording-dot"></span>در حال ضبط</span>
+        </div>
+        ${sessionAudioData?`<div style="margin-top:10px;color:var(--green);font-size:13px;">✓ ضبط کامل شد</div><audio controls src="${sessionAudioData}" style="width:100%;margin-top:8px;height:36px;"></audio>`:''}`:''}
+      <div style="display:flex;gap:8px;margin-top:20px;">
+        <button class="btn-primary" onclick="saveSession()">💾 ذخیره جلسه</button>
+        <button class="btn-secondary" onclick="closeModal()">لغو</button>
+      </div>`;
+  }
+}
+
+function sessionNext() {
+  const title = document.getElementById('session-title').value.trim();
+  if (!title) { alert('لطفاً نام جلسه را وارد کنید'); return; }
+  sessionStep=2; renderSessionModal();
+}
+
+async function requestPerm(type) {
+  try {
+    if (type==='mic'||type==='record') await navigator.mediaDevices.getUserMedia({audio:true});
+    if (type==='camera') await navigator.mediaDevices.getUserMedia({video:true});
+    sessionPerms[type]=true; renderSessionModal();
+  } catch { alert(`دسترسی به ${type==='mic'?'میکروفون':type==='camera'?'دوربین':'ضبط'} رد شد`); }
+}
+
+async function startAudioRecord() {
+  try {
+    audioStream = await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    audioRecorder = new MediaRecorder(audioStream);
+    audioRecorder.ondataavailable = e => audioChunks.push(e.data);
+    audioRecorder.onstop = () => {
+      const blob = new Blob(audioChunks,{type:'audio/webm'});
+      const r = new FileReader(); r.onload = e => { sessionAudioData=e.target.result; renderSessionModal(); }; r.readAsDataURL(blob);
+    };
+    audioRecorder.start();
+    document.getElementById('btn-start-audio').classList.add('hidden');
+    document.getElementById('btn-stop-audio').classList.remove('hidden');
+    document.getElementById('rec-status').style.display='flex';
+  } catch { alert('دسترسی به میکروفون ناموفق بود'); }
+}
+
+function stopAudioRecord() {
+  audioRecorder?.stop(); audioStream?.getTracks().forEach(t=>t.stop());
+}
+
+function saveSession() {
+  const titleEl = document.createElement('input'); titleEl.id='_tmp_title';
+  const title = document.getElementById('session-title')?.value || 'جلسه بدون عنوان';
+  const parts = (document.getElementById('session-parts')?.value||'').split(',').map(p=>p.trim()).filter(Boolean);
+  DB.setSessions([...DB.sessions(),{id:'ses_'+Date.now(),userId:CU.id,title,participants:parts,recording:sessionPerms.record?sessionAudioData:null,createdAt:Date.now()}]);
+  closeModal(); renderProfile(CU.id);
+  alert('جلسه ذخیره شد!');
+}
+
+// ===== PANELS =====
+let currentPanel = null;
+function openPanel(name) {
+  closePanel(false);
+  currentPanel = name;
+  const panelEl = document.getElementById('panel-'+name);
+  if (!panelEl) return;
+  document.getElementById('panel-overlay').classList.remove('hidden');
+  if (name==='notifications') renderNotifPanel();
+  else if (name==='messages') renderMsgPanel(null);
+  else if (name==='saved') renderSavedPanel();
+  else if (name==='settings') renderSettingsPanel();
+  panelEl.classList.add('open');
+}
+
+function closePanel(clearBg=true) {
+  ['notifications','messages','saved','settings'].forEach(n=>{
+    const el=document.getElementById('panel-'+n); if(el) el.classList.remove('open');
+  });
+  if (clearBg) { document.getElementById('panel-overlay').classList.add('hidden'); currentPanel=null; }
+}
+
+function renderNotifPanel() {
+  const el = document.getElementById('panel-notifs-content');
+  const notifs = DB.notifs().filter(n=>n.toUserId===CU.id).sort((a,b)=>b.createdAt-a.createdAt);
+  const pendingFr = DB.friends().filter(f=>f.to===CU.id&&f.status==='pending');
+  const users = DB.users();
+  // Mark read
+  DB.setNotifs(DB.notifs().map(n=>n.toUserId===CU.id?{...n,read:true}:n));
+  updateNotifBadge();
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="font-size:18px;">🔔 اعلان‌ها</h2>
+    <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+  </div>`;
+  pendingFr.forEach(req => {
+    const fu = users.find(u=>u.id===req.from);
+    html += `<div style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:12px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">${avatarHTML(fu,32)}<span style="font-size:13px;">@${fu?.username} درخواست دوستی فرستاد</span></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" style="font-size:12px;padding:7px 14px;" onclick="respondFriendPanel('${req.id}',true)">✓ قبول</button>
+        <button class="btn-danger" style="font-size:12px;padding:7px 14px;" onclick="respondFriendPanel('${req.id}',false)">✗ رد</button>
+      </div>
+    </div>`;
+  });
+  if (notifs.length===0&&pendingFr.length===0) html += `<div style="text-align:center;color:var(--muted);padding:60px 0;">اعلانی وجود ندارد</div>`;
+  notifs.forEach(n => {
+    html += `<div style="padding:12px;border-radius:10px;margin-bottom:8px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:13px;line-height:1.6;">
+      ${n.text}<div style="font-size:11px;color:var(--muted);margin-top:4px;">${timeAgo(n.createdAt)}</div>
+    </div>`;
+  });
+  el.innerHTML = html;
+}
+
+function respondFriendPanel(fid, accept) {
+  const friends = DB.friends();
+  const req = friends.find(f=>f.id===fid);
+  DB.setFriends(friends.map(f=>f.id===fid?{...f,status:accept?'accepted':'rejected'}:f));
+  if (accept && req) addNotif(req.from,`@${CU.username} درخواست دوستی را پذیرفت`,'friend');
+  renderNotifPanel();
+}
+
+let activeChatUser = null;
+function renderMsgPanel(selectedUid) {
+  const el = document.getElementById('panel-msgs-content');
+  const friends = DB.friends().filter(f=>(f.from===CU.id||f.to===CU.id)&&f.status==='accepted');
+  const users = DB.users();
+  const friendUsers = friends.map(f=>users.find(u=>u.id===(f.from===CU.id?f.to:f.from))).filter(Boolean);
+
+  if (selectedUid) {
+    activeChatUser = friendUsers.find(u=>u.id===selectedUid);
+    const msgs = DB.messages().filter(m=>(m.from===CU.id&&m.to===selectedUid)||(m.from===selectedUid&&m.to===CU.id));
+    let html = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <button onclick="renderMsgPanel(null)" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:18px;">◀</button>
+      <h2 style="font-size:16px;flex:1;">💬 @${activeChatUser?.username}</h2>
+      <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+    </div>
+    <div id="chat-msgs" style="min-height:200px;max-height:350px;overflow-y:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;">`;
+    msgs.forEach(m=>{
+      const isMine=m.from===CU.id;
+      html+=`<div style="display:flex;justify-content:${isMine?'flex-start':'flex-end'};"><div style="max-width:75%;padding:9px 13px;border-radius:14px;background:${isMine?'rgba(79,142,247,0.25)':'rgba(255,255,255,0.08)'};font-size:13px;line-height:1.6;">${m.text}<div style="font-size:10px;color:var(--muted);margin-top:3px;">${timeAgo(m.createdAt)}</div></div></div>`;
+    });
+    html+=`</div><div style="display:flex;gap:8px;">
+      <input class="input" id="chat-input" placeholder="پیام..." onkeydown="if(event.key==='Enter')sendMsg('${selectedUid}')" style="flex:1;">
+      <button class="btn-primary" onclick="sendMsg('${selectedUid}')" style="padding:10px 14px;">➤</button>
+    </div>`;
+    el.innerHTML=html;
+    const chatEl=document.getElementById('chat-msgs'); if(chatEl) chatEl.scrollTop=chatEl.scrollHeight;
+    return;
+  }
+
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="font-size:18px;">💬 پیام‌ها</h2>
+    <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">فقط با دوستان تأیید شده می‌توانید چت کنید</div>`;
+  if (friendUsers.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:60px 0;">هنوز دوستی ندارید</div>`;
+  friendUsers.forEach(u=>{
+    html+=`<button onclick="renderMsgPanel('${u.id}')" style="width:100%;display:flex;align-items:center;gap:10px;padding:12px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:12px;cursor:pointer;color:var(--text);margin-bottom:8px;text-align:right;">
+      ${avatarHTML(u,36)}<div><div style="font-weight:700;font-size:14px;">@${u.username}</div><div style="font-size:11px;color:var(--muted);">ارسال پیام</div></div>
+    </button>`;
+  });
+  el.innerHTML=html;
+}
+
+function sendMsg(toId) {
+  const inp=document.getElementById('chat-input'); if(!inp||!inp.value.trim()) return;
+  DB.setMessages([...DB.messages(),{id:'m_'+Date.now(),from:CU.id,to:toId,text:inp.value.trim(),createdAt:Date.now()}]);
+  addNotif(toId,`@${CU.username}: ${inp.value.trim().slice(0,30)}`,'message');
+  renderMsgPanel(toId);
+}
+
+function renderSavedPanel() {
+  refreshCU();
+  const el=document.getElementById('panel-saved-content');
+  const saved=(CU.savedPosts||[]);
+  const posts=DB.posts().filter(p=>saved.includes(p.id));
+  const users=DB.users();
+  let html=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="font-size:18px;">🔖 ذخیره شده</h2>
+    <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+  </div>`;
+  if (posts.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:60px 0;">پست ذخیره‌شده‌ای ندارید</div>`;
+  posts.forEach(p=>{
+    const u=users.find(x=>x.id===p.userId);
+    html+=`<div class="card" style="padding:14px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        ${avatarHTML(u,28)}<span style="font-size:12px;color:var(--muted2);">@${u?.username}</span>
+        <button onclick="toggleSave('${p.id}');renderSavedPanel();" style="margin-right:auto;background:none;border:none;cursor:pointer;color:var(--red);">✕</button>
+      </div>
+      ${p.text?`<div style="font-size:14px;line-height:1.7;">${p.text.slice(0,120)}${p.text.length>120?'...':''}</div>`:''}
+      ${p.media&&p.media.startsWith('data:image')?`<img src="${p.media}" style="width:100%;border-radius:8px;margin-top:8px;max-height:160px;object-fit:cover;">`:''}
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+function renderSettingsPanel() {
+  refreshCU();
+  const el=document.getElementById('panel-settings-content');
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+    <h2 style="font-size:18px;">⚙️ تنظیمات</h2>
+    <button onclick="closePanel()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:20px;">
+    <button class="tab-btn active" id="stab-profile" onclick="settingsTab('profile')">پروفایل</button>
+    <button class="tab-btn" id="stab-security" onclick="settingsTab('security')">امنیت</button>
+  </div>
+  <div id="settings-tab-content"></div>`;
+  settingsTab('profile');
+}
+
+function settingsTab(tab) {
+  ['profile','security'].forEach(t=>{
+    const el=document.getElementById('stab-'+t); if(el) el.classList.toggle('active',t===tab);
+  });
+  const el=document.getElementById('settings-tab-content');
+  if (!el) return;
+  if (tab==='profile') {
+    el.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:4px;">
+        ${avatarHTML(CU,64)}
+        <div>
+          <button class="btn-secondary" style="font-size:13px;" onclick="document.getElementById('avatar-file').click()">📷 تغییر عکس</button>
+          <input type="file" id="avatar-file" accept="image/*" style="display:none;" onchange="uploadAvatar(this)">
+        </div>
+      </div>
+      <input class="input" id="s-bio" value="${CU.bio||''}" placeholder="بیوگرافی...">
+      <input class="input" id="s-hood" value="${CU.neighborhood||''}" placeholder="محله...">
+      <input class="input" id="s-addr" value="${CU.address||''}" placeholder="آدرس کامل...">
+      <input class="input" id="s-plate" value="${CU.carPlate||''}" placeholder="پلاک ماشین...">
+      <input class="input" id="s-phone" value="${CU.phone||''}" placeholder="شماره موبایل...">
+      <button class="btn-primary" onclick="saveProfile()">💾 ذخیره پروفایل</button>
+    </div>`;
+  } else {
+    el.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px;">
+      <p style="color:var(--muted);font-size:13px;">تغییر رمز عبور:</p>
+      <input class="input" id="s-old-pass" type="password" placeholder="رمز فعلی">
+      <input class="input" id="s-new-pass" type="password" placeholder="رمز جدید (حداقل ۶ کاراکتر)">
+      <input class="input" id="s-confirm-pass" type="password" placeholder="تکرار رمز جدید">
+      <button class="btn-primary" onclick="changePass()">🔒 تغییر رمز</button>
+    </div>`;
+  }
+}
+
+function uploadAvatar(inp) {
+  const file=inp.files[0]; if(!file) return;
+  const r=new FileReader(); r.onload=e=>{
+    const allUsers=DB.users(); DB.setUsers(allUsers.map(u=>u.id===CU.id?{...u,avatar:e.target.result}:u)); refreshCU(); renderSidebar(); renderSettingsPanel();
+  }; r.readAsDataURL(file);
+}
+
+function saveProfile() {
+  const allUsers=DB.users();
+  DB.setUsers(allUsers.map(u=>u.id!==CU.id?u:{...u,bio:document.getElementById('s-bio').value,neighborhood:document.getElementById('s-hood').value,address:document.getElementById('s-addr').value,carPlate:document.getElementById('s-plate').value,phone:document.getElementById('s-phone').value}));
+  refreshCU(); alert('پروفایل ذخیره شد! ✓'); renderProfile(CU.id);
+}
+
+function changePass() {
+  const old=document.getElementById('s-old-pass').value;
+  const nw=document.getElementById('s-new-pass').value;
+  const conf=document.getElementById('s-confirm-pass').value;
+  if (CU.password!==old) { alert('رمز فعلی اشتباه است'); return; }
+  if (nw.length<6) { alert('رمز جدید باید حداقل ۶ کاراکتر باشد'); return; }
+  if (nw!==conf) { alert('رمزها مطابقت ندارند'); return; }
+  const allUsers=DB.users(); DB.setUsers(allUsers.map(u=>u.id===CU.id?{...u,password:nw}:u)); refreshCU(); alert('رمز عبور تغییر کرد! ✓');
+}
+
+// ===== USER MODAL =====
+function openUserModal(uid) {
+  const u=DB.users().find(x=>x.id===uid); if(!u||u.role==='admin') return;
+  document.getElementById('modal-content').innerHTML=`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+    </div>
+    <div id="user-modal-profile"></div>
+    <div style="margin-top:16px;display:flex;gap:8px;">
+      <button class="btn-secondary" style="flex:1;" onclick="closeModal();viewUserBlog('${uid}')">📝 بلاگ</button>
+    </div>`;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+  renderProfile(uid,'user-modal-profile');
+}
+
+function viewUserBlog(uid) {
+  const u=DB.users().find(x=>x.id===uid);
+  document.getElementById('modal-content').innerHTML=`
+    <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+      <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;">✕</button>
+    </div>
+    <div id="user-modal-blog"></div>`;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+  renderBlog(uid,'user-modal-blog');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.add('hidden');
+  document.getElementById('modal-content').innerHTML='';
+}
+
+// ===== ADMIN =====
+function initAdmin() {
+  document.getElementById('page-landing').classList.add('hidden');
+  document.getElementById('page-app').classList.add('hidden');
+  document.getElementById('page-admin').classList.remove('hidden');
+  adminTab('users');
+}
+
+function adminTab(tab) {
+  ['users','posts','sessions'].forEach(t=>{
+    document.getElementById('atab-'+t).classList.toggle('active',t===tab);
+  });
+  const el=document.getElementById('admin-content');
+  const users=DB.users().filter(u=>u.role!=='admin');
+  if (tab==='users') {
+    let html=`<div style="display:flex;flex-direction:column;gap:12px;">`;
+    users.forEach(u=>{
+      const posts=DB.posts().filter(p=>p.userId===u.id);
+      html+=`<div class="card" style="overflow:hidden;">
+        <div style="padding:16px;display:flex;align-items:center;gap:12px;">
+          ${avatarHTML(u,48)}
+          <div style="flex:1;">
+            <div style="font-weight:800;font-size:15px;">@${u.username}</div>
+            <div style="font-size:13px;color:var(--muted);">${u.email}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${(u.followers||[]).length} دنبال‌کننده · ${posts.length} پست · عضو: ${new Date(u.createdAt).toLocaleDateString('fa-IR')}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-secondary" style="font-size:12px;padding:7px 12px;" onclick="adminExpandUser('${u.id}')">جزئیات</button>
+            <button class="btn-danger" style="font-size:12px;" onclick="adminDeleteUser('${u.id}')">🗑 حذف</button>
+          </div>
+        </div>
+        <div id="admin-user-${u.id}" class="hidden" style="padding:14px 16px;border-top:1px solid var(--border);background:rgba(0,0,0,0.2);">
+          <div class="grid-2" style="gap:8px;font-size:13px;margin-bottom:12px;">
+            ${u.bio?`<div class="card" style="padding:8px 10px;"><div style="color:var(--muted);font-size:11px;">بیوگرافی</div>${u.bio}</div>`:''}
+            ${u.neighborhood?`<div class="card" style="padding:8px 10px;"><div style="color:var(--muted);font-size:11px;">محله</div>${u.neighborhood}</div>`:''}
+            ${u.address?`<div class="card" style="padding:8px 10px;"><div style="color:var(--muted);font-size:11px;">آدرس</div>${u.address}</div>`:''}
+            ${u.carPlate?`<div class="card" style="padding:8px 10px;"><div style="color:var(--muted);font-size:11px;">پلاک</div>${u.carPlate}</div>`:''}
+            ${u.phone?`<div class="card" style="padding:8px 10px;"><div style="color:var(--muted);font-size:11px;">موبایل</div>${u.phone}</div>`:''}
+          </div>
+          <div style="color:var(--muted);font-size:12px;margin-bottom:8px;">پست‌های اخیر:</div>
+          ${posts.slice(0,3).map(p=>`<div class="card" style="padding:8px 10px;font-size:13px;margin-bottom:6px;">${p.text?.slice(0,80)||'🖼 رسانه'}</div>`).join('')}
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+    el.innerHTML=html;
+  } else if (tab==='posts') {
+    const posts=DB.posts().sort((a,b)=>b.createdAt-a.createdAt);
+    let html='';
+    posts.forEach(p=>{
+      const u=users.find(x=>x.id===p.userId);
+      html+=`<div class="card" style="padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div style="display:flex;gap:10px;flex:1;">
+          ${avatarHTML(u,36)}
+          <div>
+            <div style="font-weight:700;font-size:13px;">@${u?.username}</div>
+            <div style="font-size:13px;color:#cbd5e1;margin-top:4px;">${(p.text||'').slice(0,100)||'🖼 رسانه'}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:4px;">${(p.likes||[]).length} لایک · ${timeAgo(p.createdAt)}</div>
+          </div>
+        </div>
+        <button class="btn-danger" onclick="adminDeletePost('${p.id}')">🗑</button>
+      </div>`;
+    });
+    el.innerHTML=html||`<div style="text-align:center;color:var(--muted);padding:60px;">پستی وجود ندارد</div>`;
+  } else {
+    const sessions=DB.sessions();
+    let html='';
+    sessions.forEach(s=>{
+      const u=users.find(x=>x.id===s.userId);
+      html+=`<div class="card" style="padding:16px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div style="font-weight:700;">${s.title}</div>
+            <div style="font-size:13px;color:var(--muted2);">@${u?.username} · ${s.participants?.join(', ')}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">${timeAgo(s.createdAt)}</div>
+          </div>
+          <button class="btn-danger" onclick="adminDeleteSession('${s.id}')">🗑</button>
+        </div>
+        ${s.recording?`<audio controls src="${s.recording}" style="width:100%;margin-top:12px;height:36px;"></audio>`:''}
+      </div>`;
+    });
+    el.innerHTML=html||`<div style="text-align:center;color:var(--muted);padding:60px;">جلسه‌ای وجود ندارد</div>`;
+  }
+}
+
+function adminExpandUser(uid) {
+  const el=document.getElementById('admin-user-'+uid);
+  if (el) el.classList.toggle('hidden');
+}
+
+function adminDeleteUser(uid) {
+  if (!confirm('آیا مطمئنید که می‌خواهید این کاربر را حذف کنید؟')) return;
+  DB.setUsers(DB.users().filter(u=>u.id!==uid)); adminTab('users');
+}
+
+function adminDeletePost(pid) {
+  if (!confirm('حذف پست؟')) return;
+  DB.setPosts(DB.posts().filter(p=>p.id!==pid)); adminTab('posts');
+}
+
+function adminDeleteSession(sid) {
+  if (!confirm('حذف جلسه؟')) return;
+  DB.setSessions(DB.sessions().filter(s=>s.id!==sid)); adminTab('sessions');
+}
+
+// ===== BOOT =====
+window.onload = () => {
+  if (CU) {
+    if (CU.role==='admin') initAdmin(); else initApp();
+  }
+};
+</script>
+</body>
+</html>

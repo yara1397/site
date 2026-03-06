@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل ادمین — سوشیال نت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090f;
+  --bg2: #0d1117;
+  --bg3: #161b27;
+  --card: rgba(255,255,255,0.03);
+  --border: rgba(255,255,255,0.07);
+  --accent: #3b82f6;
+  --accent2: #6366f1;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --orange: #f97316;
+  --purple: #a855f7;
+  --cyan: #06b6d4;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;direction:rtl;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:#1e2d4a;border-radius:10px;}
+input,textarea,button,select{font-family:'Vazirmatn',sans-serif;}
+.hidden{display:none!important;}
+.btn{padding:9px 18px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;font-family:'Vazirmatn',sans-serif;}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.btn-primary:hover{opacity:.85;transform:translateY(-1px);}
+.btn-danger{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.25);}
+.btn-danger:hover{background:rgba(239,68,68,0.22);}
+.btn-ghost{background:rgba(255,255,255,0.06);color:var(--muted2);border:1px solid var(--border);}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);color:var(--text);}
+.btn-success{background:rgba(34,197,94,0.12);color:var(--green);border:1px solid rgba(34,197,94,0.25);}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;}
+.input{width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:13px;outline:none;transition:border .2s;font-family:'Vazirmatn',sans-serif;}
+.input:focus{border-color:var(--accent);}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+.tag-blue{background:rgba(59,130,246,0.15);color:#93c5fd;border:1px solid rgba(59,130,246,0.25);}
+.tag-green{background:rgba(34,197,94,0.15);color:#86efac;border:1px solid rgba(34,197,94,0.25);}
+.tag-red{background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.25);}
+.tag-purple{background:rgba(168,85,247,0.15);color:#d8b4fe;border:1px solid rgba(168,85,247,0.25);}
+.tag-yellow{background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.25);}
+.tag-cyan{background:rgba(6,182,212,0.15);color:#67e8f9;border:1px solid rgba(6,182,212,0.25);}
+.avatar{border-radius:50%;object-fit:cover;border:2px solid var(--border);}
+.avatar-ph{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;border:2px solid var(--border);flex-shrink:0;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:10px;cursor:pointer;color:var(--muted2);font-size:13px;transition:all .2s;border:none;background:none;width:100%;font-family:'Vazirmatn',sans-serif;text-align:right;}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+.nav-item.active{background:rgba(59,130,246,0.12);color:#93c5fd;}
+.nav-item .ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px;}
+.stat-number{font-size:32px;font-weight:900;line-height:1;}
+.stat-label{font-size:12px;color:var(--muted2);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.fadein{animation:fadeIn .25s ease;}
+.row-hover{transition:background .15s;}
+.row-hover:hover{background:rgba(255,255,255,0.03);}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:28px;max-width:600px;width:94%;max-height:88vh;overflow-y:auto;}
+.section-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,0.07);}
+.progress-fill{height:100%;border-radius:3px;transition:width .5s ease;}
+.tooltip{position:relative;}
+.tooltip:hover::after{content:attr(data-tip);position:absolute;bottom:110%;right:50%;transform:translateX(50%);background:#1e2d4a;color:#e2e8f0;padding:5px 10px;border-radius:8px;font-size:11px;white-space:nowrap;z-index:10;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen" style="min-height:100vh;background:radial-gradient(ellipse at 30% 20%,#0f1e3a,#07090f 60%);display:flex;align-items:center;justify-content:center;">
+  <div style="width:380px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 30px 60px rgba(0,0,0,0.5);">
+    <div style="text-align:center;margin-bottom:32px;">
+      <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 12px;">🛡</div>
+      <h1 style="font-size:22px;font-weight:900;">پنل مدیریت</h1>
+      <p style="color:var(--muted);font-size:13px;margin-top:4px;">سوشیال نت</p>
+    </div>
+    <div id="login-err" class="hidden" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:10px 14px;color:#fca5a5;margin-bottom:14px;font-size:13px;"></div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <input class="input" id="adm-email" type="email" placeholder="ایمیل ادمین">
+      <input class="input" id="adm-pass" type="password" placeholder="رمز عبور">
+      <button class="btn btn-primary" style="padding:12px;font-size:15px;" onclick="adminLogin()">ورود به پنل</button>
+    </div>
+    <p style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted);">ایمیل:  &nbsp;|&nbsp; رمز: </p>
+  </div>
+</div>
+
+<!-- MAIN PANEL -->
+<div id="admin-app" class="hidden" style="display:flex;min-height:100vh;">
+
+  <!-- Sidebar -->
+  <div style="width:240px;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;position:fixed;height:100vh;right:0;z-index:100;">
+    <div style="padding:20px 16px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:18px;">🛡</div>
+        <div>
+          <div style="font-weight:800;font-size:14px;">پنل ادمین</div>
+          <div style="font-size:11px;color:var(--green);">● فعال</div>
+        </div>
+      </div>
+    </div>
+
+    <nav style="flex:1;padding:12px 10px;overflow-y:auto;">
+      <div class="section-title" style="padding:0 6px;margin-top:4px;">داشبورد</div>
+      <button class="nav-item active" id="nav-dashboard" onclick="switchPage('dashboard')">
+        <div class="ico" style="background:rgba(59,130,246,0.15);">📊</div> داشبورد
+      </button>
+      <button class="nav-item" id="nav-users" onclick="switchPage('users')">
+        <div class="ico" style="background:rgba(168,85,247,0.15);">👥</div> کاربران
+        <span id="badge-users" style="margin-right:auto;background:var(--accent2);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700;"></span>
+      </button>
+      <button class="nav-item" id="nav-activity" onclick="switchPage('activity')">
+        <div class="ico" style="background:rgba(245,158,11,0.15);">⚡</div> فعالیت‌ها
+      </button>
+
+      <div class="section-title" style="padding:0 6px;margin-top:16px;">محتوا</div>
+      <button class="nav-item" id="nav-posts" onclick="switchPage('posts')">
+        <div class="ico" style="background:rgba(6,182,212,0.15);">📸</div> پست‌ها
+        <span id="badge-posts" style="margin-right:auto;background:var(--cyan);color:#fff;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:700;"></span>
+      </button>
+      <button class="nav-item" id="nav-sessions" onclick="switchPage('sessions')">
+        <div class="ico" style="background:rgba(34,197,94,0.15);">🎙</div> جلسات
+      </button>
+      <button class="nav-item" id="nav-stories" onclick="switchPage('stories')">
+        <div class="ico" style="background:rgba(249,115,22,0.15);">📸</div> استوری‌ها
+      </button>
+      <button class="nav-item" id="nav-messages" onclick="switchPage('messages')">
+        <div class="ico" style="background:rgba(239,68,68,0.15);">💬</div> پیام‌ها
+      </button>
+    </nav>
+
+    <div style="padding:12px 10px;border-top:1px solid var(--border);">
+      <button class="nav-item" onclick="adminLogout()">
+        <div class="ico" style="background:rgba(239,68,68,0.1);">🚪</div>
+        <span style="color:var(--red);">خروج</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div style="margin-right:240px;flex:1;padding:28px;overflow-y:auto;">
+    <!-- Top bar -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+      <div>
+        <h1 id="page-title" style="font-size:22px;font-weight:800;">داشبورد</h1>
+        <p id="page-sub" style="font-size:13px;color:var(--muted);margin-top:2px;">خلاصه وضعیت سایت</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:12px;color:var(--muted);" id="last-refresh"></div>
+        <button class="btn btn-ghost" onclick="refreshAll()" style="font-size:12px;">🔄 بروزرسانی</button>
+      </div>
+    </div>
+    <div id="main-content" class="fadein"></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal-bg" class="modal-bg hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box fadein" id="modal-box"></div>
+</div>
+
+<script>
+// ======= DB helpers (read from same localStorage as main site) =======
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k,v) => localStorage.setItem(k, JSON.stringify(v)),
+  users: () => DB.get('sn_users') || [],
+  setUsers: u => DB.set('sn_users', u),
+  posts: () => DB.get('sn_posts') || [],
+  setPosts: p => DB.set('sn_posts', p),
+  stories: () => DB.get('sn_stories') || [],
+  messages: () => DB.get('sn_msgs') || [],
+  notifs: () => DB.get('sn_notifs') || [],
+  friends: () => DB.get('sn_friends') || [],
+  sessions: () => DB.get('sn_sessions') || [],
+  blog: id => DB.get('blog_'+id) || [],
+};
+
+// Ensure admin exists
+(function(){
+  const users = DB.users();
+  if (!users.find(u=>u.username==='admin')) {
+    DB.set('sn_users', [...users, {id:'admin',username:'admin',email:'admin@admin.com',password:'admin123',role:'admin',avatar:null,createdAt:Date.now(),followers:[],following:[],savedPosts:[]}]);
+  }
+})();
+
+const COLORS=['#3b82f6','#6366f1','#ec4899','#f59e0b','#22c55e','#ef4444','#06b6d4','#a855f7','#f97316'];
+function avHTML(u,sz=36){
+  if(!u)return`<div class="avatar-ph" style="width:${sz}px;height:${sz}px;font-size:${sz*.38}px;background:#1e2d4a;">?</div>`;
+  if(u.avatar)return`<img src="${u.avatar}" class="avatar" style="width:${sz}px;height:${sz}px;">`;
+  const c=COLORS[(u.username?.charCodeAt(0)||0)%COLORS.length];
+  return`<div class="avatar-ph" style="width:${sz}px;height:${sz}px;font-size:${sz*.38}px;background:${c};">${(u.username||'?')[0].toUpperCase()}</div>`;
+}
+
+function timeAgo(ts){
+  if(!ts)return'—';
+  const d=Date.now()-ts,m=60000,h=3600000,day=86400000;
+  if(d<m)return'همین الان';if(d<h)return Math.floor(d/m)+' دقیقه پیش';
+  if(d<day)return Math.floor(d/h)+' ساعت پیش';
+  return new Date(ts).toLocaleDateString('fa-IR');
+}
+function fdate(ts){return ts?new Date(ts).toLocaleDateString('fa-IR',{year:'numeric',month:'long',day:'numeric'}):'—';}
+
+// ======= AUTH =======
+function adminLogin(){
+  const email=document.getElementById('adm-email').value.trim();
+  const pass=document.getElementById('adm-pass').value;
+  const u=DB.users().find(x=>x.email===email&&x.password===pass&&x.role==='admin');
+  if(!u){const e=document.getElementById('login-err');e.textContent='ایمیل یا رمز اشتباه است';e.classList.remove('hidden');return;}
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('admin-app').classList.remove('hidden');
+  document.getElementById('admin-app').style.display='flex';
+  refreshAll();
+  switchPage('dashboard');
+}
+
+function adminLogout(){
+  document.getElementById('admin-app').classList.add('hidden');
+  document.getElementById('login-screen').classList.remove('hidden');
+}
+
+// ======= NAVIGATION =======
+let currentPage='dashboard';
+const pageMeta={
+  dashboard:{title:'داشبورد',sub:'خلاصه وضعیت سایت'},
+  users:{title:'مدیریت کاربران',sub:'مشاهده، جستجو و حذف کاربران'},
+  activity:{title:'فعالیت‌های کاربران',sub:'تمام کارهایی که کاربران انجام داده‌اند'},
+  posts:{title:'مدیریت پست‌ها',sub:'مشاهده و حذف پست‌ها'},
+  sessions:{title:'مدیریت جلسات',sub:'جلسات ضبط شده'},
+  stories:{title:'استوری‌ها',sub:'استوری‌های فعال'},
+  messages:{title:'پیام‌ها',sub:'پیام‌های کاربران'},
+};
+
+function switchPage(name){
+  currentPage=name;
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('nav-'+name);
+  if(btn)btn.classList.add('active');
+  document.getElementById('page-title').textContent=pageMeta[name]?.title||name;
+  document.getElementById('page-sub').textContent=pageMeta[name]?.sub||'';
+  const el=document.getElementById('main-content');
+  el.className='fadein';
+  void el.offsetWidth;
+  el.className='fadein';
+  if(name==='dashboard')renderDashboard();
+  else if(name==='users')renderUsers();
+  else if(name==='activity')renderActivity();
+  else if(name==='posts')renderPosts();
+  else if(name==='sessions')renderSessions();
+  else if(name==='stories')renderStories();
+  else if(name==='messages')renderMessages();
+}
+
+function refreshAll(){
+  document.getElementById('last-refresh').textContent='آخرین بروزرسانی: '+new Date().toLocaleTimeString('fa-IR');
+  const users=DB.users().filter(u=>u.role!=='admin');
+  document.getElementById('badge-users').textContent=users.length;
+  document.getElementById('badge-posts').textContent=DB.posts().length;
+  switchPage(currentPage);
+}
+
+// ======= DASHBOARD =======
+function renderDashboard(){
+  const users=DB.users().filter(u=>u.role!=='admin');
+  const posts=DB.posts();
+  const sessions=DB.sessions();
+  const stories=DB.stories();
+  const msgs=DB.messages();
+  const friends=DB.friends();
+
+  // Stats
+  const totalLikes=posts.reduce((s,p)=>s+(p.likes?.length||0),0);
+  const activeFriends=friends.filter(f=>f.status==='accepted').length;
+  const today=posts.filter(p=>Date.now()-p.createdAt<86400000).length;
+
+  let html=`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
+    ${statCard('👥','کاربران',users.length,'var(--accent)','rgba(59,130,246,0.12)')}
+    ${statCard('📸','پست‌ها',posts.length,'var(--cyan)','rgba(6,182,212,0.12)')}
+    ${statCard('🎙','جلسات',sessions.length,'var(--green)','rgba(34,197,94,0.12)')}
+    ${statCard('❤️','لایک‌ها',totalLikes,'var(--red)','rgba(239,68,68,0.12)')}
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
+    ${statCard('📖','استوری‌ها',stories.length,'var(--orange)','rgba(249,115,22,0.12)')}
+    ${statCard('💬','پیام‌ها',msgs.length,'var(--purple)','rgba(168,85,247,0.12)')}
+    ${statCard('🤝','دوستی‌ها',activeFriends,'var(--yellow)','rgba(245,158,11,0.12)')}
+    ${statCard('🔥','پست‌های امروز',today,'var(--accent2)','rgba(99,102,241,0.12)')}
+  </div>`;
+
+  // Recent users
+  html+=`<div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;">
+  <div>
+    <div class="section-title">آخرین کاربران ثبت‌نام شده</div>
+    <div class="card">`;
+  users.slice(-6).reverse().forEach(u=>{
+    const uPosts=posts.filter(p=>p.userId===u.id).length;
+    html+=`<div class="row-hover" style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);">
+      ${avHTML(u,36)}
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:13px;">@${u.username}</div>
+        <div style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${u.email}</div>
+      </div>
+      <div style="text-align:left;flex-shrink:0;">
+        <span class="tag tag-blue">${uPosts} پست</span>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px;">${timeAgo(u.createdAt)}</div>
+      </div>
+    </div>`;
+  });
+  html+=`</div></div>
+
+  <div>
+    <div class="section-title">آخرین فعالیت‌ها</div>
+    <div class="card" style="max-height:320px;overflow-y:auto;">
+      ${buildActivityFeed(8)}
+    </div>
+  </div>
+  </div>`;
+
+  // Top users by post count
+  const topUsers = users.map(u=>({...u,postCount:posts.filter(p=>p.userId===u.id).length})).sort((a,b)=>b.postCount-a.postCount).slice(0,5);
+  if(topUsers.length>0){
+    html+=`<div style="margin-top:24px;"><div class="section-title">پرفعال‌ترین کاربران</div>
+    <div class="card" style="padding:16px;">`;
+    const max=topUsers[0].postCount||1;
+    topUsers.forEach((u,i)=>{
+      html+=`<div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="font-size:16px;width:24px;text-align:center;color:${i===0?'var(--yellow)':i===1?'var(--muted2)':i===2?'var(--orange)':'var(--muted)'};">${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</div>
+        ${avHTML(u,32)}
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;">@${u.username}</div>
+          <div class="progress-bar" style="margin-top:4px;"><div class="progress-fill" style="width:${(u.postCount/max)*100}%;background:linear-gradient(90deg,var(--accent),var(--accent2));"></div></div>
+        </div>
+        <span class="tag tag-blue">${u.postCount} پست</span>
+      </div>`;
+    });
+    html+=`</div></div>`;
+  }
+
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function statCard(icon,label,val,color,bg){
+  return`<div style="background:${bg};border:1px solid ${color}22;border-radius:16px;padding:20px;">
+    <div style="font-size:26px;margin-bottom:6px;">${icon}</div>
+    <div style="font-size:28px;font-weight:900;color:${color};">${val}</div>
+    <div style="font-size:12px;color:var(--muted2);margin-top:2px;">${label}</div>
+  </div>`;
+}
+
+// ======= USERS =======
+let userSearch='', userSort='newest';
+function renderUsers(){
+  const allUsers=DB.users().filter(u=>u.role!=='admin');
+  let users=[...allUsers];
+  if(userSearch) users=users.filter(u=>u.username.toLowerCase().includes(userSearch)||u.email.toLowerCase().includes(userSearch));
+  if(userSort==='newest') users.sort((a,b)=>b.createdAt-a.createdAt);
+  else if(userSort==='oldest') users.sort((a,b)=>a.createdAt-b.createdAt);
+  else if(userSort==='posts') users.sort((a,b)=>DB.posts().filter(p=>p.userId===b.id).length-DB.posts().filter(p=>p.userId===a.id).length);
+  else if(userSort==='followers') users.sort((a,b)=>(b.followers?.length||0)-(a.followers?.length||0));
+
+  let html=`<div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+    <input class="input" style="flex:1;min-width:200px;" placeholder="🔍 جستجوی نام کاربری یا ایمیل..." oninput="userSearch=this.value;renderUsers()" value="${userSearch}">
+    <select class="input" style="width:160px;" onchange="userSort=this.value;renderUsers()">
+      <option value="newest" ${userSort==='newest'?'selected':''}>جدیدترین</option>
+      <option value="oldest" ${userSort==='oldest'?'selected':''}>قدیمی‌ترین</option>
+      <option value="posts" ${userSort==='posts'?'selected':''}>بیشترین پست</option>
+      <option value="followers" ${userSort==='followers'?'selected':''}>بیشترین دنبال‌کننده</option>
+    </select>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">${users.length} کاربر یافت شد</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">`;
+
+  users.forEach(u=>{
+    const uPosts=DB.posts().filter(p=>p.userId===u.id);
+    const uSessions=DB.sessions().filter(s=>s.userId===u.id);
+    const blogPosts=DB.blog(u.id);
+    const friends=DB.friends().filter(f=>(f.from===u.id||f.to===u.id)&&f.status==='accepted');
+    html+=`<div class="card" style="overflow:hidden;" id="ucard-${u.id}">
+      <div class="row-hover" style="padding:14px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="toggleUserCard('${u.id}')">
+        <div style="position:relative;">${avHTML(u,46)}
+          <div style="position:absolute;bottom:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--green);border:2px solid var(--bg2);"></div>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-weight:800;font-size:15px;">@${u.username}</span>
+            <span class="tag tag-blue">کاربر</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">${u.email}</div>
+          <div style="display:flex;gap:14px;margin-top:5px;font-size:11px;color:var(--muted2);">
+            <span>📸 ${uPosts.length} پست</span>
+            <span>👥 ${u.followers?.length||0} دنبال‌کننده</span>
+            <span>🤝 ${friends.length} دوست</span>
+            <span>🎙 ${uSessions.length} جلسه</span>
+            <span>📝 ${blogPosts.length} بلاگ</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+          <div style="text-align:center;font-size:11px;color:var(--muted);">عضو ${timeAgo(u.createdAt)}</div>
+          <button class="btn btn-ghost" style="font-size:12px;padding:7px 12px;" onclick="event.stopPropagation();openUserDetail('${u.id}')">جزئیات</button>
+          <button class="btn btn-danger" style="font-size:12px;padding:7px 12px;" onclick="event.stopPropagation();deleteUser('${u.id}')">🗑</button>
+        </div>
+      </div>
+      <div id="uexpand-${u.id}" class="hidden" style="padding:16px 18px;border-top:1px solid var(--border);background:rgba(0,0,0,0.15);">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+          ${infoChip('📍 محله',u.neighborhood)}
+          ${infoChip('📱 موبایل',u.phone)}
+          ${infoChip('🚗 پلاک',u.carPlate)}
+          ${infoChip('🏠 آدرس',u.address,'3')}
+          ${infoChip('💬 بیو',u.bio,'3')}
+        </div>
+        <div class="section-title">آخرین پست‌ها</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          ${uPosts.slice(0,3).map(p=>`<div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:8px 10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;">
+            <span>${p.text?.slice(0,80)||'📸 رسانه'}</span>
+            <span style="color:var(--muted);flex-shrink:0;margin-right:8px;">${timeAgo(p.createdAt)}</span>
+          </div>`).join('') || '<div style="color:var(--muted);font-size:12px;">پستی ندارد</div>'}
+        </div>
+      </div>
+    </div>`;
+  });
+  html+=`</div>`;
+  if(users.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:80px;font-size:15px;">کاربری یافت نشد</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function infoChip(label,val,span='1'){
+  if(!val)return'';
+  return`<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;padding:8px 10px;grid-column:span ${span};">
+    <div style="font-size:10px;color:var(--muted);margin-bottom:2px;">${label}</div>
+    <div style="font-size:13px;">${val}</div>
+  </div>`;
+}
+
+function toggleUserCard(uid){
+  const el=document.getElementById('uexpand-'+uid);
+  if(el)el.classList.toggle('hidden');
+}
+
+function deleteUser(uid){
+  if(!confirm('آیا مطمئنید؟ این عمل قابل بازگشت نیست.'))return;
+  DB.setUsers(DB.users().filter(u=>u.id!==uid));
+  DB.setPosts(DB.posts().filter(p=>p.userId!==uid));
+  renderUsers(); refreshAll();
+}
+
+// ======= USER DETAIL MODAL =======
+function openUserDetail(uid){
+  const u=DB.users().find(x=>x.id===uid); if(!u)return;
+  const posts=DB.posts().filter(p=>p.userId===uid);
+  const sessions=DB.sessions().filter(s=>s.userId===uid);
+  const blogPosts=DB.blog(uid);
+  const friends=DB.friends().filter(f=>(f.from===uid||f.to===uid)&&f.status==='accepted');
+  const notifs=DB.notifs().filter(n=>n.toUserId===uid);
+  const msgs=DB.messages().filter(m=>m.from===uid||m.to===uid);
+
+  // Build activity timeline for this user
+  const events=[];
+  posts.forEach(p=>events.push({type:'post',ts:p.createdAt,label:`پست منتشر کرد: "${(p.text||'رسانه').slice(0,40)}"`}));
+  sessions.forEach(s=>events.push({type:'session',ts:s.createdAt,label:`جلسه «${s.title}» ایجاد کرد`}));
+  blogPosts.forEach(b=>events.push({type:'blog',ts:b.createdAt,label:`بلاگ «${b.title}» نوشت`}));
+  DB.friends().filter(f=>f.from===uid).forEach(f=>{const tu=DB.users().find(x=>x.id===f.to);events.push({type:'friend',ts:f.createdAt,label:`به @${tu?.username} درخواست دوستی فرستاد`});});
+  events.sort((a,b)=>b.ts-a.ts);
+
+  const typeIcon={post:'📸',session:'🎙',blog:'📝',friend:'🤝'};
+  const typeColor={post:'var(--cyan)',session:'var(--green)',blog:'var(--purple)',friend:'var(--yellow)'};
+
+  document.getElementById('modal-box').innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      ${avHTML(u,56)}
+      <div>
+        <h2 style="font-size:20px;font-weight:800;">@${u.username}</h2>
+        <div style="font-size:12px;color:var(--muted);">${u.email}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;">عضو از ${fdate(u.createdAt)}</div>
+      </div>
+    </div>
+    <button onclick="closeModal()" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:22px;">✕</button>
+  </div>
+
+  <!-- stats row -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;">
+    ${miniStat('📸',posts.length,'پست')}
+    ${miniStat('👥',u.followers?.length||0,'دنبال‌کننده')}
+    ${miniStat('🤝',friends.length,'دوست')}
+    ${miniStat('📝',blogPosts.length,'بلاگ')}
+  </div>
+
+  <!-- profile info -->
+  ${(u.bio||u.neighborhood||u.phone||u.carPlate||u.address)?`
+  <div style="margin-bottom:20px;">
+    <div class="section-title">اطلاعات پروفایل</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      ${u.bio?infoChip('💬 بیوگرافی',u.bio,'2'):''}
+      ${infoChip('📍 محله',u.neighborhood)}
+      ${infoChip('📱 موبایل',u.phone)}
+      ${infoChip('🚗 پلاک',u.carPlate)}
+      ${infoChip('🏠 آدرس',u.address,'2')}
+    </div>
+  </div>`:''}
+
+  <!-- timeline -->
+  <div style="margin-bottom:20px;">
+    <div class="section-title">تاریخچه فعالیت‌ها (${events.length} مورد)</div>
+    <div style="max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+      ${events.length===0?'<div style="color:var(--muted);font-size:13px;padding:20px;text-align:center;">فعالیتی ثبت نشده</div>':
+      events.map(e=>`<div style="display:flex;align-items:flex-start;gap:10px;padding:9px 12px;background:rgba(255,255,255,0.02);border-radius:10px;border-right:3px solid ${typeColor[e.type]||'var(--muted)'};">
+        <span style="font-size:15px;flex-shrink:0;">${typeIcon[e.type]||'•'}</span>
+        <div style="flex:1;font-size:13px;">${e.label}</div>
+        <div style="font-size:10px;color:var(--muted);flex-shrink:0;">${timeAgo(e.ts)}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- last posts -->
+  ${posts.length>0?`<div>
+    <div class="section-title">آخرین پست‌ها</div>
+    ${posts.slice(0,4).map(p=>`<div style="background:rgba(255,255,255,0.02);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;justify-content:space-between;">
+      <span style="font-size:13px;">${p.text?.slice(0,70)||'📸 رسانه'}</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;margin-right:8px;">
+        <span style="font-size:12px;color:var(--red);">❤ ${p.likes?.length||0}</span>
+        <span style="font-size:11px;color:var(--muted);">${timeAgo(p.createdAt)}</span>
+        <button class="btn btn-danger" style="font-size:11px;padding:4px 8px;" onclick="deletePostAdmin('${p.id}','${uid}')">🗑</button>
+      </div>
+    </div>`).join('')}
+  </div>`:''}
+
+  <div style="display:flex;gap:8px;margin-top:20px;">
+    <button class="btn btn-danger" onclick="deleteUser('${uid}');closeModal();">🗑 حذف کاربر</button>
+    <button class="btn btn-ghost" onclick="closeModal()">بستن</button>
+  </div>`;
+  document.getElementById('modal-bg').classList.remove('hidden');
+}
+
+function miniStat(icon,val,label){
+  return`<div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+    <div style="font-size:18px;">${icon}</div>
+    <div style="font-size:20px;font-weight:800;margin:2px 0;">${val}</div>
+    <div style="font-size:11px;color:var(--muted);">${label}</div>
+  </div>`;
+}
+
+function deletePostAdmin(pid,uid){
+  if(!confirm('حذف پست؟'))return;
+  DB.setPosts(DB.posts().filter(p=>p.id!==pid));
+  openUserDetail(uid);
+}
+
+// ======= ACTIVITY PAGE =======
+function buildActivityFeed(limit=50){
+  const users=DB.users();
+  const events=[];
+  DB.posts().forEach(p=>{const u=users.find(x=>x.id===p.userId);events.push({type:'post',ts:p.createdAt,user:u,label:`پست منتشر کرد`,detail:(p.text||'رسانه').slice(0,60),id:p.id});});
+  DB.sessions().forEach(s=>{const u=users.find(x=>x.id===s.userId);events.push({type:'session',ts:s.createdAt,user:u,label:`جلسه ایجاد کرد`,detail:s.title});});
+  DB.stories().forEach(s=>{const u=users.find(x=>x.id===s.userId);events.push({type:'story',ts:s.createdAt,user:u,label:`استوری گذاشت`,detail:s.text||'تصویر'});});
+  DB.friends().forEach(f=>{const u=users.find(x=>x.id===f.from);const t=users.find(x=>x.id===f.to);events.push({type:'friend',ts:f.createdAt,user:u,label:`درخواست دوستی فرستاد`,detail:`به @${t?.username||'؟'} · وضعیت: ${f.status==='accepted'?'✓ قبول':'⏳ انتظار'}`});});
+  DB.messages().forEach(m=>{const u=users.find(x=>x.id===m.from);const t=users.find(x=>x.id===m.to);events.push({type:'message',ts:m.createdAt,user:u,label:`پیام فرستاد`,detail:`به @${t?.username||'؟'}: "${m.text?.slice(0,40)}"`});});
+  events.sort((a,b)=>b.ts-a.ts);
+  const typeIcon={post:'📸',session:'🎙',story:'📖',friend:'🤝',message:'💬'};
+  const typeColor={post:'var(--cyan)',session:'var(--green)',story:'var(--orange)',friend:'var(--yellow)',message:'var(--purple)'};
+  const show=limit?events.slice(0,limit):events;
+  return show.map(e=>`<div class="row-hover" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-bottom:1px solid var(--border);">
+    ${avHTML(e.user,32)}
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13px;"><b>@${e.user?.username||'ناشناس'}</b> ${e.label}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.detail}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+      <span style="font-size:15px;">${typeIcon[e.type]||'•'}</span>
+      <div class="activity-dot" style="background:${typeColor[e.type]||'var(--muted)'}"></div>
+      <div style="font-size:10px;color:var(--muted);">${timeAgo(e.ts)}</div>
+    </div>
+  </div>`).join('');
+}
+
+function renderActivity(){
+  const users=DB.users();
+  const allEvents=[];
+  DB.posts().forEach(p=>{const u=users.find(x=>x.id===p.userId);allEvents.push({type:'post',ts:p.createdAt,user:u,label:'پست منتشر کرد',detail:(p.text||'رسانه').slice(0,80)});});
+  DB.sessions().forEach(s=>{const u=users.find(x=>x.id===s.userId);allEvents.push({type:'session',ts:s.createdAt,user:u,label:'جلسه ایجاد کرد',detail:s.title});});
+  DB.stories().forEach(s=>{const u=users.find(x=>x.id===s.userId);allEvents.push({type:'story',ts:s.createdAt,user:u,label:'استوری گذاشت',detail:s.text||'تصویر'});});
+  DB.friends().forEach(f=>{const u=users.find(x=>x.id===f.from);const t=users.find(x=>x.id===f.to);allEvents.push({type:'friend',ts:f.createdAt,user:u,label:'درخواست دوستی',detail:`به @${t?.username||'؟'} · ${f.status==='accepted'?'✓ قبول':'⏳ انتظار'}`});});
+  DB.messages().forEach(m=>{const u=users.find(x=>x.id===m.from);const t=users.find(x=>x.id===m.to);allEvents.push({type:'message',ts:m.createdAt,user:u,label:'پیام فرستاد',detail:`به @${t?.username||'؟'}: "${m.text?.slice(0,50)}"`});});
+  allEvents.sort((a,b)=>b.ts-a.ts);
+
+  const typeIcon={post:'📸',session:'🎙',story:'📖',friend:'🤝',message:'💬'};
+  const typeColor={post:'var(--cyan)',session:'var(--green)',story:'var(--orange)',friend:'var(--yellow)',message:'var(--purple)'};
+  const typeLabel={post:'پست',session:'جلسه',story:'استوری',friend:'دوستی',message:'پیام'};
+
+  // Count by type
+  const typeCounts={};
+  allEvents.forEach(e=>{typeCounts[e.type]=(typeCounts[e.type]||0)+1;});
+
+  let html=`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px;">
+    ${Object.entries(typeCounts).map(([t,c])=>`<div style="background:rgba(255,255,255,0.03);border:1px solid ${typeColor[t]||'var(--border)'}33;border-radius:12px;padding:14px;text-align:center;">
+      <div style="font-size:22px;">${typeIcon[t]||'•'}</div>
+      <div style="font-size:20px;font-weight:800;color:${typeColor[t]||'var(--text)'};">${c}</div>
+      <div style="font-size:11px;color:var(--muted);">${typeLabel[t]||t}</div>
+    </div>`).join('')}
+  </div>
+  <div style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;" id="activity-filters">
+    <button class="btn btn-ghost act-filter-btn active-filter" data-type="all" onclick="filterActivity('all',this)" style="font-size:12px;">همه (${allEvents.length})</button>
+    ${Object.entries(typeCounts).map(([t,c])=>`<button class="btn btn-ghost act-filter-btn" data-type="${t}" onclick="filterActivity('${t}',this)" style="font-size:12px;">${typeIcon[t]} ${typeLabel[t]} (${c})</button>`).join('')}
+  </div>
+  <div class="card" id="activity-list" style="max-height:600px;overflow-y:auto;">`;
+
+  allEvents.forEach(e=>{
+    html+=`<div class="row-hover act-row" data-type="${e.type}" style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);">
+      ${avHTML(e.user,38)}
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px;"><span style="color:var(--accent);">@${e.user?.username||'ناشناس'}</span> ${e.label}</div>
+        <div style="font-size:12px;color:var(--muted2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${e.detail}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:3px;">${fdate(e.ts)} — ${timeAgo(e.ts)}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <span style="font-size:16px;">${typeIcon[e.type]||'•'}</span>
+        <span class="tag" style="background:${typeColor[e.type]||'var(--muted)'}22;color:${typeColor[e.type]||'var(--muted)'};border:1px solid ${typeColor[e.type]||'var(--muted)'}44;">${typeLabel[e.type]||e.type}</span>
+      </div>
+    </div>`;
+  });
+
+  if(allEvents.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:80px;">هیچ فعالیتی ثبت نشده</div>`;
+  html+=`</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function filterActivity(type,btn){
+  document.querySelectorAll('.act-filter-btn').forEach(b=>{b.style.background='rgba(255,255,255,0.06)';b.style.color='var(--muted2)';b.style.borderColor='var(--border)';});
+  btn.style.background='rgba(59,130,246,0.2)';btn.style.color='#93c5fd';btn.style.borderColor='rgba(59,130,246,0.4)';
+  document.querySelectorAll('.act-row').forEach(row=>{
+    row.style.display=(type==='all'||row.dataset.type===type)?'flex':'none';
+  });
+}
+
+// ======= POSTS =======
+function renderPosts(){
+  const posts=DB.posts().sort((a,b)=>b.createdAt-a.createdAt);
+  const users=DB.users();
+  let html=`<div style="margin-bottom:16px;font-size:13px;color:var(--muted);">مجموع ${posts.length} پست</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">`;
+  posts.forEach(p=>{
+    const u=users.find(x=>x.id===p.userId);
+    html+=`<div class="card row-hover" style="padding:14px 18px;display:flex;align-items:flex-start;gap:12px;">
+      ${avHTML(u,40)}
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+          <span style="font-weight:700;font-size:14px;">@${u?.username||'ناشناس'}</span>
+          <span class="tag tag-blue">${p.media?'رسانه':'متن'}</span>
+        </div>
+        ${p.text?`<div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;">${p.text.slice(0,120)}${p.text.length>120?'...':''}</div>`:''}
+        <div style="display:flex;gap:12px;font-size:11px;color:var(--muted2);">
+          <span>❤ ${p.likes?.length||0} لایک</span>
+          <span>${timeAgo(p.createdAt)}</span>
+          <span>${fdate(p.createdAt)}</span>
+        </div>
+      </div>
+      ${p.media&&p.media.startsWith('data:image')?`<img src="${p.media}" style="width:72px;height:72px;border-radius:10px;object-fit:cover;flex-shrink:0;">`:''}
+      <button class="btn btn-danger" style="flex-shrink:0;" onclick="deletePostDirect('${p.id}')">🗑</button>
+    </div>`;
+  });
+  if(posts.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:80px;">پستی وجود ندارد</div>`;
+  html+=`</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function deletePostDirect(pid){
+  if(!confirm('حذف پست؟'))return;
+  DB.setPosts(DB.posts().filter(p=>p.id!==pid)); renderPosts(); refreshAll();
+}
+
+// ======= SESSIONS =======
+function renderSessions(){
+  const sessions=DB.sessions().sort((a,b)=>b.createdAt-a.createdAt);
+  const users=DB.users();
+  let html=`<div style="margin-bottom:16px;font-size:13px;color:var(--muted);">مجموع ${sessions.length} جلسه</div><div style="display:flex;flex-direction:column;gap:10px;">`;
+  sessions.forEach(s=>{
+    const u=users.find(x=>x.id===s.userId);
+    html+=`<div class="card" style="padding:16px 18px;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+        <div style="display:flex;gap:12px;flex:1;min-width:0;">
+          ${avHTML(u,42)}
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">${s.title}</div>
+            <div style="font-size:12px;color:var(--muted2);margin-bottom:4px;">مدیر: <b>@${u?.username||'ناشناس'}</b></div>
+            <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;">
+              ${(s.participants||[]).map(p=>`<span class="tag tag-green">@${p}</span>`).join('')||'<span style="color:var(--muted);font-size:12px;">بدون شرکت‌کننده</span>'}
+            </div>
+            <div style="display:flex;gap:12px;font-size:11px;color:var(--muted);">
+              <span>${timeAgo(s.createdAt)}</span>
+              <span>${fdate(s.createdAt)}</span>
+              ${s.recording?`<span class="tag tag-red">🔴 ضبط شده</span>`:`<span style="color:var(--muted);">بدون ضبط</span>`}
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-danger" onclick="deleteSessionAdmin('${s.id}')">🗑</button>
+      </div>
+      ${s.recording?`<div style="margin-top:12px;"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">صدای ضبط شده:</div><audio controls src="${s.recording}" style="width:100%;"></audio></div>`:''}
+    </div>`;
+  });
+  if(sessions.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:80px;">جلسه‌ای وجود ندارد</div>`;
+  html+=`</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function deleteSessionAdmin(sid){
+  if(!confirm('حذف جلسه؟'))return;
+  DB.set('sn_sessions',DB.sessions().filter(s=>s.id!==sid)); renderSessions();
+}
+
+// ======= STORIES =======
+function renderStories(){
+  const allStories=DB.get('sn_stories')||[];
+  const users=DB.users();
+  const active=allStories.filter(s=>Date.now()-s.createdAt<86400000);
+  const expired=allStories.filter(s=>Date.now()-s.createdAt>=86400000);
+  let html=`<div style="display:flex;gap:12px;margin-bottom:20px;">
+    <div style="background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.25);border-radius:12px;padding:14px 20px;text-align:center;">
+      <div style="font-size:22px;font-weight:800;color:var(--orange);">${active.length}</div>
+      <div style="font-size:12px;color:var(--muted);">فعال</div>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:14px 20px;text-align:center;">
+      <div style="font-size:22px;font-weight:800;color:var(--muted);">${expired.length}</div>
+      <div style="font-size:12px;color:var(--muted);">منقضی</div>
+    </div>
+  </div>
+  <div class="section-title">استوری‌های فعال (۲۴ ساعت گذشته)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;">`;
+  if(active.length===0) html+=`<div style="color:var(--muted);grid-column:1/-1;padding:40px;text-align:center;">استوری فعالی وجود ندارد</div>`;
+  active.forEach(s=>{
+    const u=users.find(x=>x.id===s.userId);
+    html+=`<div class="card" style="padding:14px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        ${avHTML(u,32)}
+        <div>
+          <div style="font-weight:700;font-size:13px;">@${u?.username||'ناشناس'}</div>
+          <div style="font-size:10px;color:var(--muted);">${timeAgo(s.createdAt)}</div>
+        </div>
+        <button class="btn btn-danger" style="margin-right:auto;font-size:11px;padding:4px 8px;" onclick="deleteStory('${s.id}')">🗑</button>
+      </div>
+      ${s.image?`<img src="${s.image}" style="width:100%;border-radius:10px;max-height:150px;object-fit:cover;margin-bottom:8px;">`:''}
+      ${s.text?`<div style="font-size:12px;color:#cbd5e1;">${s.text.slice(0,100)}</div>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+function deleteStory(sid){
+  if(!confirm('حذف استوری؟'))return;
+  const all=DB.get('sn_stories')||[];
+  DB.set('sn_stories',all.filter(s=>s.id!==sid)); renderStories();
+}
+
+// ======= MESSAGES =======
+function renderMessages(){
+  const msgs=DB.messages().sort((a,b)=>b.createdAt-a.createdAt);
+  const users=DB.users();
+  let html=`<div style="margin-bottom:16px;font-size:13px;color:var(--muted);">مجموع ${msgs.length} پیام</div>
+  <div class="card" style="overflow:hidden;">`;
+  if(msgs.length===0) html+=`<div style="text-align:center;color:var(--muted);padding:80px;">پیامی وجود ندارد</div>`;
+  msgs.forEach(m=>{
+    const fu=users.find(x=>x.id===m.from);
+    const tu=users.find(x=>x.id===m.to);
+    html+=`<div class="row-hover" style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;">
+      ${avHTML(fu,34)}
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13px;"><b style="color:var(--accent);">@${fu?.username||'؟'}</b> → <b style="color:var(--purple);">@${tu?.username||'؟'}</b></div>
+        <div style="font-size:12px;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;">"${m.text}"</div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);flex-shrink:0;">${timeAgo(m.createdAt)}</div>
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('main-content').innerHTML=html;
+}
+
+// ======= MODAL =======
+function closeModal(){
+  document.getElementById('modal-bg').classList.add('hidden');
+  document.getElementById('modal-box').innerHTML='';
+}
+
+// ======= BOOT =======
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
